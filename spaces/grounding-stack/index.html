@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The grounding stack · taxonomy, ontology, knowledge graph, semantic model, semantic layer</title>
+<title>Grounding an AI agent’s oncology brief | Kiran Kunapuli</title>
+<script>
+  try {
+    const theme = localStorage.getItem("grounding-stack-theme");
+    if (["light", "dark"].includes(theme)) document.documentElement.dataset.theme = theme;
+  } catch {}
+</script>
 <meta name="description" content="A working reference for five things data teams call the semantic layer, with a pharma drug-discovery example: what each layer contains, what it can answer, and what it gives an LLM agent.">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,19 +17,30 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header wrap">
-  <a class="brand" href="#">Grounding stack</a>
-  <nav aria-label="Sections">
-    <a href="#case">Case study</a><a href="#ladder">Five concepts</a><a href="#ask">Questions</a>
-    <a href="#agents">AI agents</a><a href="#sequence">Rollout</a><a href="#limits">Limits</a>
-    <button class="theme" id="theme" type="button" aria-label="Toggle colour theme">Theme</button>
+  <a class="brand" href="#main">Grounding Stack · Data for AI</a>
+  <nav aria-label="Page">
+    <a href="#case">Demo</a><a href="#ladder">Concepts</a><a href="#ask">Questions</a>
+    <a href="#agents">Agents</a><a href="#sequence">Pilot</a><a href="#rebuild">Rebuild</a>
   </nav>
+  <button class="theme" id="theme" type="button" hidden><span id="theme-icon" aria-hidden="true"></span> <span id="theme-label"></span></button>
 </header>
 <main id="main">
-<div class="paper-intro wrap">
-  <small>Drug discovery &nbsp; / &nbsp; Data governance &nbsp; / &nbsp; Kiran Kunapuli</small>
-  <h1>Which targets belong in an AI agent’s oncology brief?</h1>
-  <p class="lead">One disputed disease mapping changes the shortlist. Compare both answers, then expand any target row to trace its sources.</p>
-  <section id="case" aria-label="Compare target lists">
+<header class="paper-intro wrap">
+  <h1>Grounding an AI agent’s oncology brief</h1>
+  <p class="author">Kiran Kunapuli · Independent engineering project</p>
+  <p>A discovery team asks an AI agent which molecular targets appear in its oncology portfolio. The agent finds five. Two come from a rheumatoid arthritis trial that one source filed under oncology.</p>
+  <p>I built a synthetic portfolio to show how a data steward can trace that discrepancy, protect the original evidence and give the agent a defensible shortlist.</p>
+  <div class="stats">
+    <div class="stat"><b id="trials-count">—</b><span>Trials in the synthetic portfolio</span></div>
+    <div class="stat"><b id="raw-count">—</b><span>Targets returned by the raw graph</span></div>
+    <div class="stat"><b id="conflict-count">—</b><span>Disputed indication mapping</span></div>
+    <div class="stat"><b id="checked-count">—</b><span>Targets supported after review checks</span></div>
+  </div>
+</header>
+<section class="section technical wrap" id="case">
+  <h2>Which targets should the agent include?</h2>
+  <p>Switch views to see what changes. Expand a row to follow the evidence from a trial to the disease it studies, the drug candidate (asset) and the molecule it targets.</p>
+  <div class="review">
     <div class="casebar">
       <div><button id="raw" aria-pressed="false">Raw graph</button><button id="checked" aria-pressed="true">Taxonomy check</button></div>
       <span>Synthetic portfolio · No live LLM</span>
@@ -33,10 +50,10 @@
       <aside id="decision"></aside>
     </div>
     <a id="record" download="oncology-review.json">Download decision and evidence (JSON) ↓</a>
-  </section>
+  </div>
   <p class="bridge"><b>What would you release?</b> A discovery team can use these links to locate records. They establish neither target efficacy nor clinical benefit. For predictive modelling, freeze the mapping version and restrict evidence to what was known at prediction time. Keep disputed links out of training labels.</p>
-  <p class="bridge"><a href="#ask">Compare enrolment by phase</a> &nbsp; · &nbsp; <a href="#sequence">Plan a governance pilot</a></p>
-</div>
+  <p class="bridge"><a href="#ask">Explore five questions</a> &nbsp; · &nbsp; <a href="#sequence">Plan a governance pilot</a></p>
+</section>
 
 <section class="section technical wrap" id="ladder">
   <div class="section-heading">
@@ -104,8 +121,8 @@
 
 <section class="section technical wrap" id="ask">
   <div class="section-heading">
-    <h2>Ask the stack</h2>
-    <p>One question, traced through the layers it needs. The point is the <em>minimum</em> set &mdash; most requests need two layers, and the expensive ones need the graph and the metric layer.</p>
+    <h2>Which data does each question need?</h2>
+    <p>Choose a question to see how the answer is assembled. Open the tool trace below to see the corresponding agent calls.</p>
   </div>
   <div class="lab">
     <div class="lab-body" style="grid-template-columns: minmax(0,1fr)">
@@ -118,6 +135,9 @@
       <div><b>what each step returns</b><div id="ask-steps"></div></div>
     </div>
     <p class="lab-verdict" id="ask-verdict">Pick a question.</p>
+    <details class="tool-trace"><summary>Inspect illustrative agent calls</summary>
+      <pre class="trace" id="agent-trace">—</pre>
+    </details>
   </div>
 </section>
 
@@ -353,41 +373,19 @@ ex:OncologyIndication owl:equivalentClass
     <div class="example">
       <figcaption>What the agent must never do</figcaption>
       <pre><code>SELECT AVG(enrolment_ratio)  -- no
-SELECT SUM(enrolled)/SUM(planned)  -- yes
+SELECT 1.0 * SUM(enrolled)/NULLIF(SUM(planned), 0)
 assert(asset, studiesIndication, "NSCLC")
   -- no: cite the trial's indication edge instead</code></pre>
     </div>
   </div>
-
-  <div class="lab">
-    <div class="lab-body" style="grid-template-columns: minmax(0,1fr)">
-      <div>
-        <h3 style="font-size:.87rem">A traced run</h3>
-        <p class="chips-note">The same question from the panel above, with the calls an agent would make. Values are read from the files in this repo.</p>
-      </div>
-    </div>
-    <div class="lab-out" style="grid-template-columns:minmax(0,1fr)">
-      <pre class="trace" id="agent-trace">—</pre>
-    </div>
-    <p class="lab-caption">Nothing here is a model call. It is the deterministic substrate a model call needs in order to be checkable.</p>
-  </div>
-
-  <p>
-    The honest framing for a data-governance audience: the numeric part of an agent is
-    solved by the layer, the meaning part by the taxonomy and ontology, the evidence part by
-    the graph. What is left for the model is language &mdash; turning a question into those
-    three calls, and turning the results back into an answer a human will check. That is a
-    much smaller job than &ldquo;let the LLM figure out the schema&rdquo;, and it is the only
-    version that survives an audit.
-  </p>
+  <p>Before releasing a brief, check that every named target has a supporting path, every count has a defined population and every disputed mapping is visible to the reviewer. A real agent also needs access controls and tests for omitted evidence.</p>
 </section>
 
 <section class="section technical wrap" id="sequence">
   <div class="section-heading">
-    <h2>Sequencing it in a real programme</h2>
-    <p>The order matters more than the tooling. Every step here is useful on its own, and each one makes the next cheaper. Doing them in the other order is how programmes buy a graph database and then discover nobody agreed on what a &ldquo;target&rdquo; is.</p>
+    <h2>How to pilot this with two portfolio teams</h2>
+    <p>Give both teams the same extract and ask them to list oncology assets. Compare the first disagreement. Is it a disease label, a missing source, a duplicate asset or a different counting rule? Start with the artifact that resolves that disagreement.</p>
   </div>
-
   <div class="table-wrap">
     <table>
       <caption>Six steps, with the artifact that proves each one happened. Nothing here requires a specific vendor.</caption>
@@ -462,6 +460,14 @@ assert(asset, studiesIndication, "NSCLC")
   </ul>
 </section>
 
+<section class="section technical wrap" id="rebuild">
+  <h2>Rebuild the example</h2>
+  <p>From the <a href="https://github.com/kirankunapuli/llm-grounding-stack" target="_blank" rel="noopener">GitHub repository</a>, run these commands to validate the mappings, derive graph relationships and execute the enrolment query in SQLite. Expect one warning for the disputed mapping.</p>
+  <pre class="trace"><code>python -m pip install -r requirements.txt
+python pipeline/build.py
+python -m unittest pipeline.test_build</code></pre>
+  <p>Compare the output with <a href="data.json" target="_blank" rel="noopener">the data behind this page</a>.</p>
+</section>
 </main>
 
 <footer class="site-footer wrap">

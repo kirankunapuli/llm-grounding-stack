@@ -11,13 +11,17 @@ const D = await fetch("data.json").then((r) => {
 /* ---------------------------------------------------------------- theme */
 const root = document.documentElement;
 renderCase(D);
-let stored;
-try { stored = localStorage.getItem("theme"); } catch {}
-if (stored) root.dataset.theme = stored;
+function showTheme() {
+  const dark = getComputedStyle(root).colorScheme === "dark";
+  $("#theme-icon").textContent = dark ? "☀" : "☾";
+  $("#theme-label").textContent = dark ? "Light" : "Dark";
+  $("#theme").hidden = false;
+}
+showTheme();
 $("#theme").addEventListener("click", () => {
-  const next = (root.dataset.theme || getComputedStyle(root).colorScheme) === "dark" ? "light" : "dark";
-  root.dataset.theme = next;
-  try { localStorage.setItem("theme", next); } catch {}
+  root.dataset.theme = getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("grounding-stack-theme", root.dataset.theme); } catch {}
+  showTheme();
 });
 
 /* ---------------------------------------------------------------- stats */

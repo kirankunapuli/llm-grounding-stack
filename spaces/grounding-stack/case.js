@@ -20,6 +20,11 @@ export function renderCase(data) {
     parent.append(node);
     return node;
   }
+  const countTargets = rows => new Set(rows.flatMap(p => p.targets)).size;
+  el("trials-count").textContent = data.portfolio.paths.length;
+  el("raw-count").textContent = countTargets(paths);
+  el("conflict-count").textContent = new Set(paths.filter(p => p.conflict).map(p => p.indication)).size;
+  el("checked-count").textContent = countTargets(paths.filter(p => !p.conflict));
   function compare(checked) {
     el("raw").setAttribute("aria-pressed", !checked);
     el("checked").setAttribute("aria-pressed", checked);
