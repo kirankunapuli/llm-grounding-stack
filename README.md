@@ -1,20 +1,31 @@
-# The grounding stack
+# Grounding an AI agent’s oncology brief
 
-**Taxonomy, ontology, knowledge graph, semantic model, semantic layer — what each one actually is, what it can answer, and what it gives an LLM agent.**
+**[Open the interactive case study](https://huggingface.co/spaces/kirankunapuli/grounding-stack)** · [Inspect the evidence](spaces/grounding-stack/data.json) · [Run locally](#run-it)
 
-An independent reference with a runnable pharmaceutical example, built by [Kiran Kunapuli](https://github.com/kirankunapuli).
+Which targets belong in an oncology portfolio brief? A single disputed mapping changes the answer. This synthetic example by [Kiran Kunapuli](https://github.com/kirankunapuli) follows the decision from source assertions to an agent’s evidence record.
 
-Live page: **https://huggingface.co/spaces/kirankunapuli/grounding-stack**
+| Decision | Raw graph | After taxonomy check |
+|---|---|---|
+| Assets in scope | 4 | 3 |
+| Distinct targets | EGFR, ERBB2, FLT3, JAK1, IL-23 | EGFR, ERBB2, FLT3 |
+| LX-402 | Included via rheumatoid arthritis | Held for indication steward review |
 
----
+**Try it.** Switch between the two views, expand JAK1 + IL-23 and download the decision JSON. Only the disputed reporting path is held. The source assertions stay intact for review. A target link alone says nothing about efficacy.
 
-## Why this exists
+**Follow the same decision into analytics.** The SQL uses the indication’s reporting code independently of the graph’s area assertion. Six synthetic snapshots cover five trials. Taking the latest snapshot per trial gives 250 / 450 = **55.6%** Oncology enrolment. Averaging the three phase percentages gives **63.3%**. Both mistakes, a disputed cohort and a wrong denominator, can survive a fluent LLM summary.
 
-"We're building a semantic layer" is used to describe at least five different artifacts. They
-are not ordered by sophistication and they fail in different ways. This repo defines each one
-against a single running example — drug-discovery portfolio data — ships the artifacts so the
-definitions are checkable, and connects them to the question that matters in 2026: which of
-these does a model need in order to act correctly rather than plausibly?
+## Governance pilot
+
+Start with one contested classification and two teams. Agree on the reporting purpose, owner and permitted evidence. This example assumes one reporting area per indication. A multi-area portfolio needs explicit allocation or distinct-count rules.
+
+| Owner | Deliverable | Acceptance check |
+|---|---|---|
+| Indication steward | Versioned local-to-canonical mapping with rationale and effective dates | Every conflict resolved or held, including high-confidence assertions |
+| Data product owner | Trial grain, snapshot rule and metric definition | Reconcile counts and denominators against an independent extract |
+| AI team | Source-linked retrieval and evaluation cases | Measure unsupported inclusions and missed records against steward judgements |
+| Model owner | Point-in-time feature extract | Reproduce training set with frozen mappings and no future evidence |
+
+Track review minutes and disputes per 100 records before and after. These are proposed measures. No organisational impact or LLM accuracy was measured.
 
 ## The five, in one table
 
@@ -37,7 +48,8 @@ graph/nodes.jsonl                36 instances across 11 asserted class types
 graph/triples.jsonl              38 asserted edges, each with `by` and `conf`
 semantic/model.yml               4 entities, keys, 4 relationships
 semantic/layer.yml               4 dimensions, 4 metrics, 2 declared refusals
-pipeline/build.py                validation + forward-chaining + SQL generation
+semantic/snapshots.csv           synthetic trial enrolment history
+pipeline/build.py                validation + forward-chaining + SQLite execution
 spaces/grounding-stack/          the static page (reads only data.json)
 ```
 
@@ -46,7 +58,9 @@ spaces/grounding-stack/          the static page (reads only data.json)
 ```bash
 python -m pip install -r requirements.txt
 python pipeline/build.py          # validates, reasons, emits spaces/grounding-stack/data.json
-open spaces/grounding-stack/index.html   # or: python -m http.server -d spaces/grounding-stack
+python -m unittest pipeline.test_build
+python -m http.server 8000 --bind 127.0.0.1 -d spaces/grounding-stack
+# Open http://127.0.0.1:8000/
 ```
 
 `build.py` exits non-zero on any blocking finding. It checks that every graph predicate is
@@ -56,7 +70,7 @@ additive.
 
 ## What the build actually derives
 
-Numbers come from the last run, not from prose:
+The build runs the published area-by-phase query against a minimal SQLite projection. Join paths and three inference rules are coded explicitly. The Turtle reader supports this fixture only. Refusals are policy examples. No live model, access control or persistent review workflow is included.
 
 | | count |
 |---|---|

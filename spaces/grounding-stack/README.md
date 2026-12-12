@@ -6,17 +6,13 @@ colorTo: gray
 sdk: static
 pinned: false
 license: mit
-short_description: Taxonomy vs ontology vs graph vs semantic layer, for agents
+short_description: How one disputed mapping changes an AI oncology brief
 ---
 
-# The grounding stack
+# Grounding an AI agent’s oncology brief
 
-Five things data teams call "the semantic layer" — taxonomy, ontology, knowledge graph,
-semantic model, semantic layer — defined, differentiated, and shipped as runnable artifacts
-against a pharmaceutical drug-discovery example.
+Compare five targets with three. Expand a target row to inspect its source, then download the evidence behind the decision. Follow the same synthetic trials into an executed enrolment query.
 
-Every number on the page is emitted by `pipeline/build.py` after validating the taxonomy,
-ontology, graph and metric definitions in the repository. Fictitious assets and trials; public
-standards referenced, never reproduced.
+The reference explains taxonomy, ontology, knowledge graph, semantic model and semantic layer. Static simulation with fictitious portfolio data. No live LLM or clinical recommendations.
 
-Source: https://github.com/kirankunapuli/llm-grounding-stack
+[Source, tests and pilot design](https://github.com/kirankunapuli/llm-grounding-stack)

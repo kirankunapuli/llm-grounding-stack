@@ -11,59 +11,41 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header wrap">
-  <a class="brand" href="#">Grounding stack <span aria-hidden="true">/</span> taxonomy → ontology → graph → model → layer</a>
+  <a class="brand" href="#">Grounding stack</a>
   <nav aria-label="Sections">
-    <a href="#ladder">ladder</a>
-    <a href="#ask">ask</a>
-    <a href="#taxonomy">taxonomy</a>
-    <a href="#ontology">ontology</a>
-    <a href="#graph">graph</a>
-    <a href="#layer">layer</a>
-    <a href="#agents">agents</a>
-    <a href="#sequence">sequence</a>
-    <a href="#limits">limits</a>
-    <button class="theme" id="theme" type="button" aria-label="Toggle colour theme">theme</button>
+    <a href="#case">Case study</a><a href="#ladder">Five concepts</a><a href="#ask">Questions</a>
+    <a href="#agents">AI agents</a><a href="#sequence">Rollout</a><a href="#limits">Limits</a>
+    <button class="theme" id="theme" type="button" aria-label="Toggle colour theme">Theme</button>
   </nav>
 </header>
-
 <main id="main">
-
 <div class="paper-intro wrap">
-  <h1>Five things everyone calls &ldquo;the semantic layer&rdquo; &mdash; and what each one actually gives an AI agent.</h1>
-  <p class="author">An independent reference, built by Kiran Kunapuli</p>
-  <p>
-    &ldquo;We&rsquo;re building a semantic layer&rdquo; can mean a renamed spreadsheet, a metrics
-    catalogue, a SKOS thesaurus, an OWL ontology, or a knowledge graph. They are not
-    interchangeable, they are not ordered by sophistication, and they fail differently.
-    This page defines each one against a pharmaceutical running example, ships the
-    artifacts so the definitions are checkable, and ends at the question that actually
-    matters now: <em>which of these does a model need in order to act correctly?</em>
-  </p>
-
-  <div class="stats">
-    <div class="stat"><b id="s-layers">5</b><span>layers, each with a distinct unit of content</span></div>
-    <div class="stat"><b id="s-tax">—</b><span>taxonomy terms, behind <span id="s-alt">—</span> alternate labels</span></div>
-    <div class="stat"><b id="s-onto">—</b><span>OWL classes, <span id="s-obj">—</span> object and <span id="s-ann">—</span> annotation properties</span></div>
-    <div class="stat"><b id="s-graph">—</b><span>graph edges, of which <span id="s-inferred">—</span> the reasoner had to derive</span></div>
-  </div>
-
-  <p class="caveat">
-    <b>What this is.</b> A reference resource plus a small, runnable example. Every taxonomy
-    term, ontology axiom, graph edge and metric is a file in the repo; every number on this
-    page is emitted by <code>pipeline/build.py</code> after validating those files. Drug names,
-    assets and trials are fictitious. The vocabularies are modelled on public standards
-    (MeSH, SNOMED CT, ChEBI, OBO ontologies) but none of them is reproduced here.
-  </p>
+  <small>Drug discovery &nbsp; / &nbsp; Data governance &nbsp; / &nbsp; Kiran Kunapuli</small>
+  <h1>Which targets belong in an AI agent’s oncology brief?</h1>
+  <p class="lead">One disputed disease mapping changes the shortlist. Compare both answers, then expand any target row to trace its sources.</p>
+  <section id="case" aria-label="Compare target lists">
+    <div class="casebar">
+      <div><button id="raw" aria-pressed="false">Raw graph</button><button id="checked" aria-pressed="true">Taxonomy check</button></div>
+      <span>Synthetic portfolio · No live LLM</span>
+    </div>
+    <div class="casegrid">
+      <div><div id="answer" aria-live="polite">Loading evidence…</div><div id="paths"></div></div>
+      <aside id="decision"></aside>
+    </div>
+    <a id="record" download="oncology-review.json">Download decision and evidence (JSON) ↓</a>
+  </section>
+  <p class="bridge"><b>What would you release?</b> A discovery team can use these links to locate records. They establish neither target efficacy nor clinical benefit. For predictive modelling, freeze the mapping version and restrict evidence to what was known at prediction time. Keep disputed links out of training labels.</p>
+  <p class="bridge"><a href="#ask">Compare enrolment by phase</a> &nbsp; · &nbsp; <a href="#sequence">Plan a governance pilot</a></p>
 </div>
 
 <section class="section technical wrap" id="ladder">
   <div class="section-heading">
-    <h2>The ladder</h2>
-    <p>Five artifacts, five different jobs. Read the &ldquo;question it answers&rdquo; column first &mdash; if two rows answer the same question, you only need one of them.</p>
+    <h2>Five concepts, five decisions</h2>
+    <p>Explore the <a href="#taxonomy">taxonomy</a>, <a href="#ontology">ontology</a>, <a href="#graph">knowledge graph</a>, <a href="#layer">semantic model and metric layer</a>.</p>
   </div>
   <div class="table-wrap">
     <table>
-      <caption>Ordered by what they commit to, not by difficulty. A knowledge graph without an ontology is a pile of edges; an ontology without a graph is a promise nobody has kept.</caption>
+      <caption>Working definitions for this implementation. Each artifact can evolve independently.</caption>
       <thead><tr><th>layer</th><th>question it answers</th><th>unit of content</th><th>formalism</th><th>what breaks without it</th></tr></thead>
       <tbody>
         <tr>
@@ -276,7 +258,7 @@ ex:OncologyIndication owl:equivalentClass
 <section class="section technical wrap" id="layer">
   <div class="section-heading">
     <h2>Semantic model and semantic layer</h2>
-    <p>The model says what exists and how it joins. The layer says what the numbers mean. Both are boring until something asks a question in English.</p>
+    <p>The model says what exists and how it joins. The layer says what the numbers mean. Compare the same synthetic portfolio at two different grains.</p>
   </div>
 
   <h3>The model: entities and joins</h3>
@@ -291,6 +273,8 @@ ex:OncologyIndication owl:equivalentClass
     </table>
   </div>
 
+  <h3>Oncology enrolment · latest snapshot per trial</h3>
+  <p id="ratio-example"></p>
   <div class="example">
     <figcaption>Compiled from <code>semantic/layer.yml</code> + <code>semantic/model.yml</code> + the taxonomy</figcaption>
     <pre><code id="sql"></code></pre>
@@ -306,7 +290,7 @@ ex:OncologyIndication owl:equivalentClass
 
   <div class="table-wrap">
     <table>
-      <caption>Refusals the layer declares. A layer that cannot refuse is a text-to-SQL surface with better branding.</caption>
+      <caption>Proposed refusal policies. These declarations are illustrative and the SQL generator does not enforce them.</caption>
       <thead><tr><th>condition</th><th>reason</th></tr></thead>
       <tbody id="refusal-body"></tbody>
     </table>
@@ -458,7 +442,7 @@ assert(asset, studiesIndication, "NSCLC")
   <h3>Three things that decide whether it survives</h3>
   <ul class="release-list">
     <li><b>Alternate labels are the product.</b> A taxonomy with one label per term is a spreadsheet with extra steps. The value is in the 43 alternates: they are what makes free text countable. Budget curation time for synonyms, not for drawing the tree.</li>
-    <li><b>Every artifact must be a file in version control.</b> An ontology that lives in a modelling tool&rsquo;s proprietary database cannot be diffed, reviewed, or tested, and will be abandoned at the first reorg.</li>
+    <li><b>Pilot acceptance test.</b> Ask two teams to reconcile one portfolio extract. Measure review time and disputed mappings per 100 records before and after. Require a source for every released path and steward sign-off for each exception.</li>
     <li><b>Refusals are a governance control, not a limitation.</b> The layer that says &ldquo;I will not average this&rdquo; is the one an auditor can trust. A layer that answers everything is a layer nobody can sign off.</li>
   </ul>
 </section>

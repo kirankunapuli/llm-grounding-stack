@@ -1,13 +1,14 @@
 """Validate the five layers, reason over them, and emit what the page reads.
 
-Nothing on the page is hand-written: every count, every inferred edge, every
-generated SQL string comes out of this file.
+Build the data used by the interactive examples.
 
     python pipeline/build.py
 """
 
 from __future__ import annotations
 
+import csv
+import sqlite3
 import json
 import re
 from collections import defaultdict, deque
@@ -37,6 +38,8 @@ PREFIXES = {
 def load_taxonomy() -> dict:
     tax = yaml.safe_load(TAXONOMY.read_text())
     nodes = {n["code"]: n for n in tax["nodes"]}
+    if len(nodes) != len(tax["nodes"]):
+        raise ValueError("Duplicate taxonomy code")
     children = defaultdict(list)
     for code, node in nodes.items():
         if node["parent"]:
@@ -53,6 +56,8 @@ def load_taxonomy() -> dict:
     def depth(code: str) -> int:
         d, cur = 0, nodes[code]
         while cur["parent"]:
+            if d >= len(nodes):
+                raise ValueError(f"Taxonomy cycle from {code}")
             cur = nodes[cur["parent"]]
             d += 1
         return d
@@ -142,10 +147,9 @@ def reason(onto: dict, nodes: list[dict], triples: list[dict]) -> dict:
     # R3 class membership: an Indication whose transitive partOf closure reaches the
     # oncology area is an OncologyIndication (the equivalence in ontology/discovery.ttl).
     for s, targets in part_of.items():
-        ta_codes = {by_id.get(t, {}).get("taCode") for t in [s, *targets]}
         kinds = by_id.get(s, {}).get("type", [])
         if "ex:Indication" in kinds and "ex:OncologyIndication" not in kinds:
-            if any(str(c or "").startswith("TA.ONC") for c in ta_codes):
+            if "ex:ta-oncology" in targets:
                 inferred.append({"s": s, "p": "rdf:type", "o": "ex:OncologyIndication",
                                  "rule": "class restriction"})
 
@@ -197,16 +201,18 @@ def validate(tax: dict, onto: dict, nodes: list[dict], triples: list[dict],
             findings.append({"level": "error", "layer": "taxonomy",
                              "msg": f"{node['id']} carries taCode {code}, absent from the taxonomy"})
 
-    # the governance finding: a low-confidence assertion that contradicts the tree
+    # Single reporting area per indication in this scheme. Confidence is evidence, not policy.
+    codes = {n["id"]: n.get("taCode") for n in nodes}
     for t in triples:
-        if t["p"] == "ex:inTherapeuticArea" and t["prov"]["conf"] < 0.5:
-            subj = next((n for n in nodes if n["id"] == t["s"]), None)
-            if subj and not str(subj.get("taCode", "")).startswith("TA.ONC"):
-                findings.append({
-                    "level": "warn", "layer": "graph",
-                    "msg": f"{subj['label']} asserted in {t['o']} by {t['prov']['by']} at confidence {t['prov']['conf']}, "
-                           f"but its taxonomy code is {subj.get('taCode')}",
-                    "detail": "The graph accepts the triple. Provenance is what makes it reviewable."})
+        if t["p"] != "ex:inTherapeuticArea":
+            continue
+        code, target = codes.get(t["s"]), codes.get(t["o"])
+        if code not in tax["nodes"] or target not in tax["nodes"]:
+            findings.append(dict(level="error", layer="graph", msg=f"Missing area mapping for {t['s']} or {t['o']}"))
+        elif area(tax, code) != target:
+            findings.append(dict(level="warn", layer="graph", subject=t["s"], object=t["o"],
+                msg=f"{t['s']} mapped to {target} by {t['prov']['by']} at confidence {t['prov']['conf']}",
+                detail=f"{code} rolls up to {area(tax, code)}. Hold this mapping for review."))
 
     # semantic layer references
     entity_attrs = {(e, a) for e, spec in model["entities"].items() for a in spec["attributes"]}
@@ -242,13 +248,7 @@ def compile_sql(layer: dict, model: dict, tax: dict, dimensions: list[str], metr
     dims = {d["name"]: d for d in layer["dimensions"]}
     mets = {m["name"]: m for m in layer["metrics"]}
 
-    def top(code: str) -> str:
-        cur = tax["nodes"][code]
-        while cur["parent"]:
-            cur = tax["nodes"][cur["parent"]]
-        return cur["code"]
-
-    rollup = ",\n".join(f"    ('{c}', '{top(c)}')" for c in tax["nodes"])
+    rollup = ",\n".join(f"    ('{c}', '{area(tax, c)}')" for c in tax["nodes"])
     expr = {
         "therapeutic_area": "rollup.area_code",
         "phase": "trial.phase",
@@ -264,9 +264,10 @@ def compile_sql(layer: dict, model: dict, tax: dict, dimensions: list[str], metr
     for m in metrics:
         select.append(f"  {mets[m]['sql']} AS {m}")
 
+    tables = {k: v["table"] for k, v in model["entities"].items()}
     latest = ("  (SELECT trial_id, enrolled, planned, screen_fails FROM (\n"
               "     SELECT *, ROW_NUMBER() OVER (PARTITION BY trial_id ORDER BY snapshot_date DESC) AS rn\n"
-              "     FROM fct_enrolment) t WHERE rn = 1) enrolment")
+              f"     FROM {tables['enrolment']}) t WHERE rn = 1) enrolment")
 
     sql = [
         "-- generated by pipeline/build.py from semantic/model.yml + semantic/layer.yml + the taxonomy",
@@ -280,18 +281,67 @@ def compile_sql(layer: dict, model: dict, tax: dict, dimensions: list[str], metr
         ",\n".join(select),
         "FROM",
         latest,
-        "  JOIN dim_trial trial           ON trial.trial_id = enrolment.trial_id",
-        "  JOIN dim_asset asset           ON asset.asset_id = trial.asset_id",
-        "  JOIN dim_indication indication ON indication.indication_id = trial.indication_id",
+        f"  JOIN {tables['trial']} trial           ON trial.trial_id = enrolment.trial_id",
+        f"  JOIN {tables['asset']} asset           ON asset.asset_id = trial.asset_id",
+        f"  JOIN {tables['indication']} indication ON indication.indication_id = trial.indication_id",
         "  JOIN taxonomy_rollup rollup    ON rollup.ta_code = indication.ta_code",
     ]
     if group:
         sql.append("GROUP BY " + ", ".join(str(i + 1) for i in range(len(group))))
-    sql.append("ORDER BY 1")
+    sql.append("ORDER BY " + ", ".join(str(i + 1) for i in range(len(group) or 1)))
     return "\n".join(sql)
 
 
-# -------------------------------------------------------------------- ladder
+def area(tax, code):
+    while tax["nodes"][code]["parent"]:
+        code = tax["nodes"][code]["parent"]
+    return code
+
+
+def portfolio(tax, nodes, triples, sql):
+    """Project graph paths to trial grain, then execute the published query."""
+    by_id = {n["id"]: n for n in nodes}
+    links = defaultdict(list)
+    for t in triples:
+        links[t["s"], t["p"]].append(t)
+
+    def one(subject, predicate):
+        edge, = links[subject, predicate]
+        return edge["o"]
+
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    db.executescript("""
+        CREATE TABLE dim_trial(trial_id TEXT PRIMARY KEY, asset_id TEXT, indication_id TEXT, phase TEXT);
+        CREATE TABLE dim_asset(asset_id TEXT PRIMARY KEY);
+        CREATE TABLE dim_indication(indication_id TEXT PRIMARY KEY, ta_code TEXT NOT NULL);
+        CREATE TABLE fct_enrolment(trial_id TEXT, snapshot_date TEXT, enrolled INTEGER,
+          planned INTEGER, screen_fails INTEGER, PRIMARY KEY(trial_id, snapshot_date));
+    """)
+    paths = []
+    for trial in nodes:
+        if "ex:Trial" not in trial["type"]:
+            continue
+        tid = trial["id"]
+        asset = one(tid, "ex:studiesAsset")
+        ind = one(tid, "ex:studiesIndication")
+        code = by_id[ind]["taCode"]
+        db.execute("INSERT INTO dim_trial VALUES (?,?,?,?)", (tid, asset, ind, trial["phase"]))
+        db.execute("INSERT OR IGNORE INTO dim_asset VALUES (?)", (asset,))
+        db.execute("INSERT OR IGNORE INTO dim_indication VALUES (?,?)", (ind, code))
+        paths.append(dict(trial=tid, asset=asset, indication=ind, area=area(tax, code),
+                          targets=[e["o"] for e in links[asset, "ex:targets"]]))
+    with (ROOT / "semantic/snapshots.csv").open() as f:
+        snapshots = list(csv.DictReader(f))
+    if {s["trial_id"] for s in snapshots} != {p["trial"] for p in paths}:
+        raise ValueError("Snapshot and portfolio trial IDs must match")
+    db.executemany("INSERT INTO fct_enrolment VALUES (:trial_id,:snapshot_date,:enrolled,:planned,:screen_fails)", snapshots)
+    rows = [dict(row) for row in db.execute(sql)]
+    db.close()
+    return dict(paths=paths, results=rows, snapshots=snapshots)
+
+
+
 def main() -> None:
     tax = load_taxonomy()
     onto = load_ontology()
@@ -367,6 +417,7 @@ def main() -> None:
         "checks": findings,
         "ancestors": facts["ancestors"],
     }
+    out["portfolio"] = portfolio(tax, nodes, triples, out["layer"]["sql"])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, indent=1) + "\n")
     print(f"taxonomy {len(tax['nodes'])} nodes / {alternates} alternates / {strings} strings")

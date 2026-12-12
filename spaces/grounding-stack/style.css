@@ -649,3 +649,38 @@ pre.trace {
   .lab-out.split { grid-template-columns: minmax(0, 1fr) !important; }
   .tree-code { min-width: 0; display: none; }
 }
+
+/* Portfolio review */
+.paper-intro {padding-block:clamp(1.5rem,4vw,3rem)}
+.paper-intro small {font:600 .76rem/1.6 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--accent)}
+.paper-intro h1 {max-width:24ch;margin:.35em 0;text-wrap:balance}
+.lead {font-size:1.12rem;color:var(--muted)}
+#case {margin-top:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(.85rem,2vw,1.6rem);box-shadow:0 10px 30px #13244808}
+.casebar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.86rem;color:var(--muted)}
+.casebar div {display:flex;padding:4px;background:var(--inset);border-radius:10px}
+.casebar button {padding:.56rem .85rem;border:none;border-radius:7px;color:var(--muted);background:transparent;cursor:pointer;font-weight:600}
+.casebar [aria-pressed=true] {color:var(--accent-ink);background:var(--accent)}
+.casegrid {display:grid;grid-template-columns:1.7fr 1fr;gap:1.5rem;margin:1rem 0}
+#answer {font-size:1.5rem;letter-spacing:-.03em;font-weight:700;margin-bottom:.55rem}
+#paths details {border-top:1px solid var(--line);padding:.8rem 0;font-size:.87rem}
+#paths summary {display:grid;grid-template-columns:1rem 8rem 1fr auto;align-items:center;gap:.4rem;cursor:pointer}
+#paths summary::before {content:"+";font-weight:bold;color:var(--accent)}
+#paths details[open] summary::before {content:"−"}
+#paths summary span,#paths code {color:var(--muted)}
+#paths b {color:var(--commit);font-size:.8rem}
+#paths .disputed :is(b,strong),#decision small {color:var(--hold)}
+#paths p {margin-top:.6rem}
+#decision {padding:1.2rem;background:color-mix(in srgb,var(--hold) 8%,var(--surface));border-radius:10px;overflow-wrap:anywhere}
+#decision h3 {margin-top:.5rem;font-size:1.08rem}
+#decision p {margin-top:.6rem;font-size:.91rem}
+#record {color:var(--accent);font-size:.86rem;font-weight:600}
+.paper-intro .bridge {margin-top:1.25rem;max-width:96ch}
+@media(max-width:960px){.casegrid{grid-template-columns:1fr;gap:.6rem}}
+@media(max-width:660px){
+  #paths summary {grid-template-columns:1rem 1fr auto}
+  #paths summary span {grid-area:2/2/3/4}
+  .casebar button {padding:.55rem .5rem}
+  #answer {font-size:1.2rem}
+  .site-header nav a:nth-child(n+4){display:none}
+  .site-header nav {align-items:center}
+}

@@ -38,14 +38,14 @@ metrics:
   - name: enrolment_ratio
     description: Enrolled divided by planned. NOT additive across trials.
     type: ratio
-    sql: SUM(enrolment.enrolled)::numeric / NULLIF(SUM(enrolment.planned), 0)
+    sql: 1.0 * SUM(enrolment.enrolled) / NULLIF(SUM(enrolment.planned), 0)
     additive: false
     note: A ratio of sums, never a sum of ratios. This distinction is the most common silent error an agent makes.
 
   - name: screen_failure_rate
     description: Screen failures divided by screens attempted.
     type: ratio
-    sql: SUM(enrolment.screen_fails)::numeric / NULLIF(SUM(enrolment.screen_fails + enrolment.enrolled), 0)
+    sql: 1.0 * SUM(enrolment.screen_fails) / NULLIF(SUM(enrolment.screen_fails + enrolment.enrolled), 0)
     additive: false
 
 filters:

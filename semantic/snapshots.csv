@@ -1,0 +1,7 @@
+trial_id,snapshot_date,enrolled,planned,screen_fails
+ex:trial-ns1,2026-05-01,30,100,7
+ex:trial-ns1,2026-06-01,60,100,10
+ex:trial-br1,2026-06-01,150,300,25
+ex:trial-am1,2026-06-01,40,50,8
+ex:trial-ra1,2026-06-01,90,100,12
+ex:trial-ad1,2026-06-01,35,70,9

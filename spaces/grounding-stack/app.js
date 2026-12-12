@@ -1,3 +1,4 @@
+import { renderCase } from "./case.js";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -9,12 +10,14 @@ const D = await fetch("data.json").then((r) => {
 
 /* ---------------------------------------------------------------- theme */
 const root = document.documentElement;
-const stored = localStorage.getItem("theme");
+renderCase(D);
+let stored;
+try { stored = localStorage.getItem("theme"); } catch {}
 if (stored) root.dataset.theme = stored;
 $("#theme").addEventListener("click", () => {
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  const next = (root.dataset.theme || getComputedStyle(root).colorScheme) === "dark" ? "light" : "dark";
   root.dataset.theme = next;
-  localStorage.setItem("theme", next);
+  try { localStorage.setItem("theme", next); } catch {}
 });
 
 /* ---------------------------------------------------------------- stats */
@@ -153,17 +156,27 @@ $("#sql").textContent = D.layer.sql;
 $("#refusal-body").innerHTML = D.layer.refusals.map((r) => `<tr><td><code>${esc(r.when)}</code></td><td>${esc(r.reason)}</td></tr>`).join("");
 
 /* ----------------------------------------------------------- ask panel */
+const oncology = D.portfolio.results.filter(r => r.therapeutic_area === "TA.ONC");
+const oncAnswer = oncology.map(r => r.phase + " · " + r.enrolled_patients).join(" / ");
+const sum = key => oncology.reduce((acc, row) => acc + row[key], 0);
+const enrolled = sum("enrolled_patients");
+const planned = sum("planned_patients");
+const percent = value => (value * 100).toFixed(1) + "%";
+$("#ratio-example").textContent = enrolled + " enrolled / " + planned + " planned = " +
+  percent(enrolled / planned) + ". Averaging phase percentages gives " +
+  percent(sum("enrolment_ratio") / oncology.length) +
+  " because it gives the smallest phase the same weight as the largest.";
 const QUESTIONS = [
   {
     id: "enrol",
     q: "How many patients are enrolled in oncology trials, by phase?",
-    layers: ["taxonomy", "graph", "semantic layer"],
+    layers: ["taxonomy", "semantic model", "semantic layer"],
     steps: () => [
-      ["taxonomy", `resolve "oncology" &rarr; <code>TA.ONC</code>, roll-up covers ${taNodes.filter((n) => topOf(n.code) === "TA.ONC").length} descendant terms`],
-      ["graph", `${D.graph.assertions.filter((a) => a.p === "ex:studiesIndication").length} trial&ndash;indication edges; ${D.graph.assertions.filter((a) => a.p === "ex:studiesAsset").length} trial&ndash;asset edges`],
-      ["semantic layer", `metric <code>enrolled_patients</code> (sum, additive) over the latest snapshot per trial`],
+      ["taxonomy", `resolve "oncology" &rarr; <code>TA.ONC</code>, roll-up covers ${taNodes.filter((n) => topOf(n.code) === "TA.ONC" && n.code !== "TA.ONC").length} descendant terms`],
+      ["semantic model", "Join each trial to its indication and latest enrolment snapshot. Two sites on one trial must never double its count."],
+      ["semantic layer", "Sum enrolled patients by area and phase, then select TA.ONC from the SQLite results."],
     ],
-    verdict: "Three layers, no model. The taxonomy decides what counts as oncology; the graph says which trials; the layer decides how to sum. An agent that skips the first step under-counts by the three oncology sub-areas it does not know are oncology.",
+    verdict: oncAnswer + ". Synthetic enrolments across trials. No cross-trial patient deduplication.",
   },
   {
     id: "egfr",
@@ -243,13 +256,12 @@ function renderTrace(q) {
   const call = {
     enrol: () => [
       `resolve_term("oncology")`,
-      `  -> {code: "TA.ONC", descendants: ${taNodes.filter((n) => topOf(n.code) === "TA.ONC").length}}`,
+      `  -> {code: "TA.ONC", descendants: ${taNodes.filter((n) => topOf(n.code) === "TA.ONC" && n.code !== "TA.ONC").length}}`,
       ``,
       `query_metric(metric="enrolled_patients", dimensions=["phase"],`,
       `             filters={therapeutic_area: "TA.ONC"})`,
       `  -> compiled against semantic/layer.yml`,
-      `  -> ${D.graph.assertions.filter((a) => a.p === "ex:studiesIndication").length} trial-indication edges in scope`,
-      `  -> refuses nothing: sum of a sum is legal`,
+      "  -> " + oncAnswer,
     ],
     egfr: () => [
       `neighbours("ex:tgt-egfr", predicate="ex:targets", direction="in")`,
@@ -282,7 +294,7 @@ function renderTrace(q) {
       ];
     },
   }[q.id];
-  $("#agent-trace").textContent = q.id === "egfr" || q.id === "aml" ? call().join("\n") : call().join("\n");
+  $("#agent-trace").textContent = call().join("\n");
 }
 
 /* ---------------------------------------------------------------- misc */
