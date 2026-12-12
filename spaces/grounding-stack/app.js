@@ -33,6 +33,8 @@ setText("#s-alt", D.taxonomy.alternates);
 setText("#s-alt2", D.taxonomy.alternates);
 setText("#s-tax2", D.taxonomy.nodes);
 setText("#s-onto", D.ontology.classes);
+setText("#s-obj", D.ontology.object_properties);
+setText("#s-ann", D.ontology.annotation_properties);
 setText("#s-graph", D.graph.asserted);
 setText("#s-inferred", D.graph.inferred);
 
