@@ -1,0 +1,65 @@
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <https://example.org/discovery#> .
+
+# An ontology is a set of *classes and logical constraints*, not a list of terms.
+# The difference from a taxonomy is below: `hasIndication` is declared transitive
+# through `partOf`, `targets` and `targetedBy` are declared inverse, and
+# `OncologyTrial` is *defined* by a restriction rather than by a label.
+
+ex:Asset a owl:Class ; rdfs:label "Asset" ;
+  rdfs:comment "Anything developed toward a patient: small molecule, biologic, cell therapy." .
+
+ex:Molecule a owl:Class ; rdfs:subClassOf ex:Asset .
+ex:Biologic a owl:Class ; rdfs:subClassOf ex:Asset .
+
+ex:Target a owl:Class ; rdfs:label "Biological target" .
+ex:Gene a owl:Class ; rdfs:subClassOf ex:Target .
+ex:Protein a owl:Class ; rdfs:subClassOf ex:Target .
+
+ex:Indication a owl:Class ; rdfs:label "Indication" .
+ex:DiseaseArea a owl:Class .
+
+ex:Trial a owl:Class ; rdfs:label "Clinical trial" .
+ex:OncologyTrial a owl:Class ;
+  owl:equivalentClass [ a owl:Restriction ;
+    owl:onProperty ex:studiesIndication ;
+    owl:someValuesFrom ex:OncologyIndication ] .
+
+ex:OncologyIndication a owl:Class ;
+  owl:equivalentClass [ a owl:Restriction ;
+    owl:onProperty ex:inTherapeuticArea ;
+    owl:hasValue ex:ta-oncology ] .
+
+ex:Site a owl:Class .
+ex:Publication a owl:Class .
+
+# --- object properties with real logical commitments ---
+
+ex:partOf a owl:ObjectProperty, owl:TransitiveProperty ;
+  rdfs:label "part of" ;
+  rdfs:comment "Transitive: an indication part of a sub-area part of an area is part of the area." .
+
+ex:inTherapeuticArea a owl:ObjectProperty .
+ex:studiesIndication a owl:ObjectProperty .
+ex:studiesAsset a owl:ObjectProperty .
+ex:targets a owl:ObjectProperty ; owl:inverseOf ex:targetedBy .
+ex:targetedBy a owl:ObjectProperty .
+ex:developedBy a owl:ObjectProperty .
+ex:conductedAt a owl:ObjectProperty .
+ex:citedIn a owl:ObjectProperty ;
+  rdfs:comment "Publication is cited in the evidence base attached to an asset." .
+ex:hasPhase a owl:ObjectProperty .
+
+# --- provenance and governance, the part a taxonomy cannot carry ---
+
+ex:assertedBy a owl:AnnotationProperty ;
+  rdfs:comment "Who or what asserted this triple; required for agent-generated statements." .
+ex:confidence a owl:AnnotationProperty ;
+  rdfs:range xsd:decimal .
+ex:reviewedBy a owl:AnnotationProperty .
+
+ex:phase-1 a owl:NamedIndividual, ex:TrialPhase .
+ex:TrialPhase a owl:Class .

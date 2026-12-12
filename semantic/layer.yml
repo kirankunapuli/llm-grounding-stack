@@ -1,0 +1,62 @@
+# A semantic layer is the *business logic* layer: metrics, dimensions, filters,
+# and the mapping onto physical columns. It answers "what does 'enrolment rate'
+# mean" in a way that is identical for a dashboard, a notebook and an agent.
+version: 1
+name: discovery_metrics
+model: discovery_core
+
+dimensions:
+  - name: therapeutic_area
+    description: Top-level therapeutic area, resolved through the taxonomy rollup.
+    source: indication.ta_code
+    resolution: taxonomy_rollup   # TA.ONC.SOLID.NSCLC -> TA.ONC
+    level: area
+  - name: phase
+    description: Trial phase.
+    source: trial.phase
+  - name: modality
+    description: Asset modality.
+    source: asset.modality
+  - name: trial_status
+    source: trial.status
+
+metrics:
+  - name: enrolled_patients
+    description: Patients enrolled as of the latest snapshot per trial.
+    type: sum
+    sql: SUM(enrolment.enrolled)
+    grain: trial
+    additive: true
+
+  - name: planned_patients
+    description: Planned enrolment as of the latest snapshot per trial.
+    type: sum
+    sql: SUM(enrolment.planned)
+    grain: trial
+    additive: true
+
+  - name: enrolment_ratio
+    description: Enrolled divided by planned. NOT additive across trials.
+    type: ratio
+    sql: SUM(enrolment.enrolled)::numeric / NULLIF(SUM(enrolment.planned), 0)
+    additive: false
+    note: A ratio of sums, never a sum of ratios. This distinction is the most common silent error an agent makes.
+
+  - name: screen_failure_rate
+    description: Screen failures divided by screens attempted.
+    type: ratio
+    sql: SUM(enrolment.screen_fails)::numeric / NULLIF(SUM(enrolment.screen_fails + enrolment.enrolled), 0)
+    additive: false
+
+filters:
+  - name: active_only
+    description: Restrict to trials that are recruiting or active.
+    sql: trial.status IN ('recruiting', 'active')
+
+# What the layer refuses to answer. A layer without refusal semantics is a SQL
+# injection surface with a nicer font.
+refusals:
+  - when: "metric == enrolment_ratio and requested_grain == trial"
+    reason: A single-trial ratio is fine, but summing ratios across trials is not. Aggregate the numerator and denominator first.
+  - when: "dimension == therapeutic_area and level is null"
+    reason: Ask which level of the taxonomy the caller means; area and indication are different populations.

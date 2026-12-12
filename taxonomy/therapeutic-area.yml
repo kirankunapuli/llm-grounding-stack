@@ -1,0 +1,148 @@
+# Controlled vocabulary: therapeutic areas for a drug-discovery portfolio.
+# Three levels. Every node has one code, one preferred label, and synonyms that
+# must resolve to it. A taxonomy is a tree of *labels*: it answers "what is this
+# called, and what is its parent" and nothing else.
+version: 1
+scheme: therapeutic-area
+levels: [area, sub_area, indication]
+
+nodes:
+  - code: TA.ONC
+    label: Oncology
+    level: area
+    parent: null
+    definition: Malignant disease, any tissue of origin.
+    synonyms: [cancer, oncology, malignant disease]
+
+  - code: TA.ONC.SOLID
+    label: Solid tumour
+    level: sub_area
+    parent: TA.ONC
+    definition: Malignancy arising in a solid organ or tissue.
+    synonyms: [solid tumor, solid tumour, solid cancers]
+
+  - code: TA.ONC.HEME
+    label: Haematologic malignancy
+    level: sub_area
+    parent: TA.ONC
+    definition: Malignancy of blood, bone marrow or lymphoid tissue.
+    synonyms: [hematologic malignancy, heme malignancy, blood cancer]
+
+  - code: TA.ONC.SOLID.NSCLC
+    label: Non-small cell lung carcinoma
+    level: indication
+    parent: TA.ONC.SOLID
+    definition: Lung carcinoma other than small cell; the majority of lung cancer.
+    synonyms: [NSCLC, non small cell lung cancer, non-small-cell lung carcinoma]
+
+  - code: TA.ONC.SOLID.BRCA
+    label: Breast carcinoma
+    level: indication
+    parent: TA.ONC.SOLID
+    definition: Malignant neoplasm of breast tissue.
+    synonyms: [breast cancer, breast carcinoma, BC]
+
+  - code: TA.ONC.HEME.AML
+    label: Acute myeloid leukaemia
+    level: indication
+    parent: TA.ONC.HEME
+    definition: Clonal proliferation of myeloid blasts in marrow and blood.
+    synonyms: [AML, acute myeloid leukemia, acute myelogenous leukaemia]
+
+  - code: TA.IMM
+    label: Immunology
+    level: area
+    parent: null
+    definition: Disorders of immune regulation, including autoimmunity and inflammation.
+    synonyms: [immunology, immune-mediated disease, inflammation]
+
+  - code: TA.IMM.AUTO
+    label: Autoimmune disease
+    level: sub_area
+    parent: TA.IMM
+    definition: Immune response directed against self tissue.
+    synonyms: [autoimmunity, autoimmune disease, autoimmune disorder]
+
+  - code: TA.IMM.AUTO.RA
+    label: Rheumatoid arthritis
+    level: indication
+    parent: TA.IMM.AUTO
+    definition: Chronic symmetric inflammatory arthritis of autoimmune origin.
+    synonyms: [RA, rheumatoid arthritis, rheumatoid disease]
+
+  - code: TA.IMM.AUTO.PSO
+    label: Plaque psoriasis
+    level: indication
+    parent: TA.IMM.AUTO
+    definition: Immune-mediated chronic plaque-forming skin disease.
+    synonyms: [psoriasis, plaque psoriasis, psoriasis vulgaris]
+
+  - code: TA.NEU
+    label: Neuroscience
+    level: area
+    parent: null
+    definition: Disorders of the central and peripheral nervous system.
+    synonyms: [neuroscience, neurology, CNS disorders]
+
+  - code: TA.NEU.NDG
+    label: Neurodegeneration
+    level: sub_area
+    parent: TA.NEU
+    definition: Progressive loss of neurons or their function.
+    synonyms: [neurodegeneration, neurodegenerative disease]
+
+  - code: TA.NEU.NDG.AD
+    label: Alzheimer disease
+    level: indication
+    parent: TA.NEU.NDG
+    definition: Progressive amyloid- and tau-associated dementia.
+    synonyms: [Alzheimer's disease, Alzheimer disease, AD, Alzheimers]
+
+  - code: TA.CARD
+    label: Cardiovascular
+    level: area
+    parent: null
+    definition: Disorders of heart and vasculature.
+    synonyms: [cardiovascular, cardiology, CV disease]
+
+  - code: TA.CARD.HF
+    label: Heart failure
+    level: indication
+    parent: TA.CARD
+    definition: Inability of the heart to deliver sufficient output at normal filling pressure.
+    synonyms: [HF, heart failure, congestive heart failure, CHF]
+
+  - code: TA.META
+    label: Metabolic
+    level: area
+    parent: null
+    definition: Disorders of metabolism, including glucose and lipid regulation.
+    synonyms: [metabolic, metabolism, metabolic disease]
+
+  - code: TA.META.T2D
+    label: Type 2 diabetes
+    level: indication
+    parent: TA.META
+    definition: Insulin resistance with progressive beta-cell failure.
+    synonyms: [T2D, type 2 diabetes, type II diabetes, diabetes mellitus type 2]
+
+  - code: TA.RESP
+    label: Respiratory
+    level: area
+    parent: null
+    definition: Disorders of airways and lung parenchyma.
+    synonyms: [respiratory, pulmonology]
+
+  - code: TA.RESP.ASTHMA
+    label: Asthma
+    level: indication
+    parent: TA.RESP
+    definition: Chronic inflammatory airway disease with reversible obstruction.
+    synonyms: [asthma, bronchial asthma]
+
+  - code: TA.RARE
+    label: Rare disease
+    level: area
+    parent: null
+    definition: Conditions below the jurisdictional prevalence threshold for orphan designation.
+    synonyms: [rare disease, orphan disease, rare diseases]

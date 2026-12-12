@@ -1,0 +1,1299 @@
+{
+ "taxonomy": {
+  "scheme": "therapeutic-area",
+  "version": 1,
+  "nodes": 20,
+  "strings": 63,
+  "alternates": 43,
+  "levels": 3,
+  "max_depth": 2,
+  "tree": [
+   {
+    "code": "TA.ONC",
+    "label": "Oncology",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "cancer",
+     "oncology",
+     "malignant disease"
+    ],
+    "children": 2
+   },
+   {
+    "code": "TA.ONC.SOLID",
+    "label": "Solid tumour",
+    "level": "sub_area",
+    "parent": "TA.ONC",
+    "depth": 1,
+    "synonyms": [
+     "solid tumor",
+     "solid tumour",
+     "solid cancers"
+    ],
+    "children": 2
+   },
+   {
+    "code": "TA.ONC.HEME",
+    "label": "Haematologic malignancy",
+    "level": "sub_area",
+    "parent": "TA.ONC",
+    "depth": 1,
+    "synonyms": [
+     "hematologic malignancy",
+     "heme malignancy",
+     "blood cancer"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.ONC.SOLID.NSCLC",
+    "label": "Non-small cell lung carcinoma",
+    "level": "indication",
+    "parent": "TA.ONC.SOLID",
+    "depth": 2,
+    "synonyms": [
+     "NSCLC",
+     "non small cell lung cancer",
+     "non-small-cell lung carcinoma"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.ONC.SOLID.BRCA",
+    "label": "Breast carcinoma",
+    "level": "indication",
+    "parent": "TA.ONC.SOLID",
+    "depth": 2,
+    "synonyms": [
+     "breast cancer",
+     "breast carcinoma",
+     "BC"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.ONC.HEME.AML",
+    "label": "Acute myeloid leukaemia",
+    "level": "indication",
+    "parent": "TA.ONC.HEME",
+    "depth": 2,
+    "synonyms": [
+     "AML",
+     "acute myeloid leukemia",
+     "acute myelogenous leukaemia"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.IMM",
+    "label": "Immunology",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "immunology",
+     "immune-mediated disease",
+     "inflammation"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.IMM.AUTO",
+    "label": "Autoimmune disease",
+    "level": "sub_area",
+    "parent": "TA.IMM",
+    "depth": 1,
+    "synonyms": [
+     "autoimmunity",
+     "autoimmune disease",
+     "autoimmune disorder"
+    ],
+    "children": 2
+   },
+   {
+    "code": "TA.IMM.AUTO.RA",
+    "label": "Rheumatoid arthritis",
+    "level": "indication",
+    "parent": "TA.IMM.AUTO",
+    "depth": 2,
+    "synonyms": [
+     "RA",
+     "rheumatoid arthritis",
+     "rheumatoid disease"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.IMM.AUTO.PSO",
+    "label": "Plaque psoriasis",
+    "level": "indication",
+    "parent": "TA.IMM.AUTO",
+    "depth": 2,
+    "synonyms": [
+     "psoriasis",
+     "plaque psoriasis",
+     "psoriasis vulgaris"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.NEU",
+    "label": "Neuroscience",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "neuroscience",
+     "neurology",
+     "CNS disorders"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.NEU.NDG",
+    "label": "Neurodegeneration",
+    "level": "sub_area",
+    "parent": "TA.NEU",
+    "depth": 1,
+    "synonyms": [
+     "neurodegeneration",
+     "neurodegenerative disease"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.NEU.NDG.AD",
+    "label": "Alzheimer disease",
+    "level": "indication",
+    "parent": "TA.NEU.NDG",
+    "depth": 2,
+    "synonyms": [
+     "Alzheimer's disease",
+     "Alzheimer disease",
+     "AD",
+     "Alzheimers"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.CARD",
+    "label": "Cardiovascular",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "cardiovascular",
+     "cardiology",
+     "CV disease"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.CARD.HF",
+    "label": "Heart failure",
+    "level": "indication",
+    "parent": "TA.CARD",
+    "depth": 1,
+    "synonyms": [
+     "HF",
+     "heart failure",
+     "congestive heart failure",
+     "CHF"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.META",
+    "label": "Metabolic",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "metabolic",
+     "metabolism",
+     "metabolic disease"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.META.T2D",
+    "label": "Type 2 diabetes",
+    "level": "indication",
+    "parent": "TA.META",
+    "depth": 1,
+    "synonyms": [
+     "T2D",
+     "type 2 diabetes",
+     "type II diabetes",
+     "diabetes mellitus type 2"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.RESP",
+    "label": "Respiratory",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "respiratory",
+     "pulmonology"
+    ],
+    "children": 1
+   },
+   {
+    "code": "TA.RESP.ASTHMA",
+    "label": "Asthma",
+    "level": "indication",
+    "parent": "TA.RESP",
+    "depth": 1,
+    "synonyms": [
+     "asthma",
+     "bronchial asthma"
+    ],
+    "children": 0
+   },
+   {
+    "code": "TA.RARE",
+    "label": "Rare disease",
+    "level": "area",
+    "parent": null,
+    "depth": 0,
+    "synonyms": [
+     "rare disease",
+     "orphan disease",
+     "rare diseases"
+    ],
+    "children": 0
+   }
+  ],
+  "synonym_map": {
+   "cancer": "TA.ONC",
+   "oncology": "TA.ONC",
+   "malignant disease": "TA.ONC",
+   "solid tumor": "TA.ONC.SOLID",
+   "solid tumour": "TA.ONC.SOLID",
+   "solid cancers": "TA.ONC.SOLID",
+   "hematologic malignancy": "TA.ONC.HEME",
+   "heme malignancy": "TA.ONC.HEME",
+   "blood cancer": "TA.ONC.HEME",
+   "haematologic malignancy": "TA.ONC.HEME",
+   "nsclc": "TA.ONC.SOLID.NSCLC",
+   "non small cell lung cancer": "TA.ONC.SOLID.NSCLC",
+   "non-small-cell lung carcinoma": "TA.ONC.SOLID.NSCLC",
+   "non-small cell lung carcinoma": "TA.ONC.SOLID.NSCLC",
+   "breast cancer": "TA.ONC.SOLID.BRCA",
+   "breast carcinoma": "TA.ONC.SOLID.BRCA",
+   "bc": "TA.ONC.SOLID.BRCA",
+   "aml": "TA.ONC.HEME.AML",
+   "acute myeloid leukemia": "TA.ONC.HEME.AML",
+   "acute myelogenous leukaemia": "TA.ONC.HEME.AML",
+   "acute myeloid leukaemia": "TA.ONC.HEME.AML",
+   "immunology": "TA.IMM",
+   "immune-mediated disease": "TA.IMM",
+   "inflammation": "TA.IMM",
+   "autoimmunity": "TA.IMM.AUTO",
+   "autoimmune disease": "TA.IMM.AUTO",
+   "autoimmune disorder": "TA.IMM.AUTO",
+   "ra": "TA.IMM.AUTO.RA",
+   "rheumatoid arthritis": "TA.IMM.AUTO.RA",
+   "rheumatoid disease": "TA.IMM.AUTO.RA",
+   "psoriasis": "TA.IMM.AUTO.PSO",
+   "plaque psoriasis": "TA.IMM.AUTO.PSO",
+   "psoriasis vulgaris": "TA.IMM.AUTO.PSO",
+   "neuroscience": "TA.NEU",
+   "neurology": "TA.NEU",
+   "cns disorders": "TA.NEU",
+   "neurodegeneration": "TA.NEU.NDG",
+   "neurodegenerative disease": "TA.NEU.NDG",
+   "alzheimer's disease": "TA.NEU.NDG.AD",
+   "alzheimer disease": "TA.NEU.NDG.AD",
+   "ad": "TA.NEU.NDG.AD",
+   "alzheimers": "TA.NEU.NDG.AD",
+   "cardiovascular": "TA.CARD",
+   "cardiology": "TA.CARD",
+   "cv disease": "TA.CARD",
+   "hf": "TA.CARD.HF",
+   "heart failure": "TA.CARD.HF",
+   "congestive heart failure": "TA.CARD.HF",
+   "chf": "TA.CARD.HF",
+   "metabolic": "TA.META",
+   "metabolism": "TA.META",
+   "metabolic disease": "TA.META",
+   "t2d": "TA.META.T2D",
+   "type 2 diabetes": "TA.META.T2D",
+   "type ii diabetes": "TA.META.T2D",
+   "diabetes mellitus type 2": "TA.META.T2D",
+   "respiratory": "TA.RESP",
+   "pulmonology": "TA.RESP",
+   "asthma": "TA.RESP.ASTHMA",
+   "bronchial asthma": "TA.RESP.ASTHMA",
+   "rare disease": "TA.RARE",
+   "orphan disease": "TA.RARE",
+   "rare diseases": "TA.RARE"
+  },
+  "alternates_by_term": {
+   "TA.ONC": 3,
+   "TA.ONC.SOLID": 3,
+   "TA.ONC.HEME": 3,
+   "TA.ONC.SOLID.NSCLC": 3,
+   "TA.ONC.SOLID.BRCA": 3,
+   "TA.ONC.HEME.AML": 3,
+   "TA.IMM": 3,
+   "TA.IMM.AUTO": 3,
+   "TA.IMM.AUTO.RA": 3,
+   "TA.IMM.AUTO.PSO": 3,
+   "TA.NEU": 3,
+   "TA.NEU.NDG": 2,
+   "TA.NEU.NDG.AD": 4,
+   "TA.CARD": 3,
+   "TA.CARD.HF": 4,
+   "TA.META": 3,
+   "TA.META.T2D": 4,
+   "TA.RESP": 2,
+   "TA.RESP.ASTHMA": 2,
+   "TA.RARE": 3
+  }
+ },
+ "ontology": {
+  "classes": 14,
+  "object_properties": 10,
+  "annotation_properties": 3,
+  "transitive": [
+   "ex:partOf"
+  ],
+  "inverse": [
+   [
+    "ex:targets",
+    "ex:targetedBy"
+   ]
+  ],
+  "classes_detail": [
+   {
+    "id": "ex:Asset",
+    "super": null
+   },
+   {
+    "id": "ex:Molecule",
+    "super": "ex:Asset"
+   },
+   {
+    "id": "ex:Biologic",
+    "super": "ex:Asset"
+   },
+   {
+    "id": "ex:Target",
+    "super": null
+   },
+   {
+    "id": "ex:Gene",
+    "super": "ex:Target"
+   },
+   {
+    "id": "ex:Protein",
+    "super": "ex:Target"
+   },
+   {
+    "id": "ex:Indication",
+    "super": null
+   },
+   {
+    "id": "ex:DiseaseArea",
+    "super": null
+   },
+   {
+    "id": "ex:Trial",
+    "super": null
+   },
+   {
+    "id": "ex:OncologyTrial",
+    "super": null
+   },
+   {
+    "id": "ex:OncologyIndication",
+    "super": null
+   },
+   {
+    "id": "ex:Site",
+    "super": null
+   },
+   {
+    "id": "ex:Publication",
+    "super": null
+   },
+   {
+    "id": "ex:TrialPhase",
+    "super": null
+   }
+  ]
+ },
+ "graph": {
+  "nodes": 36,
+  "asserted": 38,
+  "inferred": 13,
+  "closure": 17,
+  "inferred_detail": [
+   {
+    "s": "ex:ind-nsclc",
+    "p": "ex:partOf",
+    "o": "ex:ta-oncology",
+    "rule": "transitive"
+   },
+   {
+    "s": "ex:ind-brca",
+    "p": "ex:partOf",
+    "o": "ex:ta-oncology",
+    "rule": "transitive"
+   },
+   {
+    "s": "ex:ind-aml",
+    "p": "ex:partOf",
+    "o": "ex:ta-oncology",
+    "rule": "transitive"
+   },
+   {
+    "s": "ex:ind-ra",
+    "p": "ex:partOf",
+    "o": "ex:ta-imm",
+    "rule": "transitive"
+   },
+   {
+    "s": "ex:ind-pso",
+    "p": "ex:partOf",
+    "o": "ex:ta-imm",
+    "rule": "transitive"
+   },
+   {
+    "s": "ex:ind-ad",
+    "p": "ex:partOf",
+    "o": "ex:ta-neu",
+    "rule": "transitive"
+   },
+   {
+    "s": "ex:tgt-egfr",
+    "p": "ex:targetedBy",
+    "o": "ex:asset-lx101",
+    "rule": "inverse"
+   },
+   {
+    "s": "ex:tgt-her2",
+    "p": "ex:targetedBy",
+    "o": "ex:asset-lx204",
+    "rule": "inverse"
+   },
+   {
+    "s": "ex:tgt-flt3",
+    "p": "ex:targetedBy",
+    "o": "ex:asset-lx311",
+    "rule": "inverse"
+   },
+   {
+    "s": "ex:tgt-jak1",
+    "p": "ex:targetedBy",
+    "o": "ex:asset-lx402",
+    "rule": "inverse"
+   },
+   {
+    "s": "ex:tgt-il23",
+    "p": "ex:targetedBy",
+    "o": "ex:asset-lx402",
+    "rule": "inverse"
+   },
+   {
+    "s": "ex:tgt-app",
+    "p": "ex:targetedBy",
+    "o": "ex:asset-lx550",
+    "rule": "inverse"
+   },
+   {
+    "s": "ex:ind-aml",
+    "p": "rdf:type",
+    "o": "ex:OncologyIndication",
+    "rule": "class restriction"
+   }
+  ],
+  "entities": [
+   {
+    "id": "ex:ta-oncology",
+    "label": "Oncology",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.ONC",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-solid",
+    "label": "Solid tumour",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.ONC.SOLID",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-heme",
+    "label": "Haematologic malignancy",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.ONC.HEME",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-imm",
+    "label": "Immunology",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.IMM",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-auto",
+    "label": "Autoimmune disease",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.IMM.AUTO",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-neu",
+    "label": "Neuroscience",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.NEU",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-ndg",
+    "label": "Neurodegeneration",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.NEU.NDG",
+    "phase": null
+   },
+   {
+    "id": "ex:ta-meta",
+    "label": "Metabolic",
+    "type": [
+     "ex:DiseaseArea"
+    ],
+    "taCode": "TA.META",
+    "phase": null
+   },
+   {
+    "id": "ex:ind-nsclc",
+    "label": "Non-small cell lung carcinoma",
+    "type": [
+     "ex:OncologyIndication",
+     "ex:Indication"
+    ],
+    "taCode": "TA.ONC.SOLID.NSCLC",
+    "phase": null
+   },
+   {
+    "id": "ex:ind-brca",
+    "label": "Breast carcinoma",
+    "type": [
+     "ex:OncologyIndication",
+     "ex:Indication"
+    ],
+    "taCode": "TA.ONC.SOLID.BRCA",
+    "phase": null
+   },
+   {
+    "id": "ex:ind-ra",
+    "label": "Rheumatoid arthritis",
+    "type": [
+     "ex:Indication"
+    ],
+    "taCode": "TA.IMM.AUTO.RA",
+    "phase": null
+   },
+   {
+    "id": "ex:ind-pso",
+    "label": "Plaque psoriasis",
+    "type": [
+     "ex:Indication"
+    ],
+    "taCode": "TA.IMM.AUTO.PSO",
+    "phase": null
+   },
+   {
+    "id": "ex:ind-ad",
+    "label": "Alzheimer disease",
+    "type": [
+     "ex:Indication"
+    ],
+    "taCode": "TA.NEU.NDG.AD",
+    "phase": null
+   },
+   {
+    "id": "ex:ind-t2d",
+    "label": "Type 2 diabetes",
+    "type": [
+     "ex:Indication"
+    ],
+    "taCode": "TA.META.T2D",
+    "phase": null
+   },
+   {
+    "id": "ex:tgt-egfr",
+    "label": "EGFR",
+    "type": [
+     "ex:Gene",
+     "ex:Target"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:tgt-her2",
+    "label": "ERBB2",
+    "type": [
+     "ex:Gene",
+     "ex:Target"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:tgt-flt3",
+    "label": "FLT3",
+    "type": [
+     "ex:Gene",
+     "ex:Target"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:tgt-jak1",
+    "label": "JAK1",
+    "type": [
+     "ex:Protein",
+     "ex:Target"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:tgt-il23",
+    "label": "IL-23",
+    "type": [
+     "ex:Protein",
+     "ex:Target"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:tgt-app",
+    "label": "APP",
+    "type": [
+     "ex:Protein",
+     "ex:Target"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:asset-lx101",
+    "label": "LX-101",
+    "type": [
+     "ex:Molecule"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:asset-lx204",
+    "label": "LX-204",
+    "type": [
+     "ex:Biologic"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:asset-lx311",
+    "label": "LX-311",
+    "type": [
+     "ex:Molecule"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:asset-lx402",
+    "label": "LX-402",
+    "type": [
+     "ex:Biologic"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:asset-lx550",
+    "label": "LX-550",
+    "type": [
+     "ex:Molecule"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:trial-ns1",
+    "label": "LX-101-201",
+    "type": [
+     "ex:Trial"
+    ],
+    "taCode": null,
+    "phase": "phase-2"
+   },
+   {
+    "id": "ex:trial-br1",
+    "label": "LX-204-301",
+    "type": [
+     "ex:Trial"
+    ],
+    "taCode": null,
+    "phase": "phase-3"
+   },
+   {
+    "id": "ex:trial-am1",
+    "label": "LX-311-101",
+    "type": [
+     "ex:Trial"
+    ],
+    "taCode": null,
+    "phase": "phase-1"
+   },
+   {
+    "id": "ex:trial-ra1",
+    "label": "LX-402-206",
+    "type": [
+     "ex:Trial"
+    ],
+    "taCode": null,
+    "phase": "phase-2"
+   },
+   {
+    "id": "ex:trial-ad1",
+    "label": "LX-550-102",
+    "type": [
+     "ex:Trial"
+    ],
+    "taCode": null,
+    "phase": "phase-1"
+   },
+   {
+    "id": "ex:site-01",
+    "label": "Site 01, Boston",
+    "type": [
+     "ex:Site"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:site-02",
+    "label": "Site 02, Manchester",
+    "type": [
+     "ex:Site"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:site-03",
+    "label": "Site 03, Basel",
+    "type": [
+     "ex:Site"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:pub-8841",
+    "label": "EGFR T790M resistance in NSCLC",
+    "type": [
+     "ex:Publication"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:pub-8902",
+    "label": "JAK1 selectivity across the kinome",
+    "type": [
+     "ex:Publication"
+    ],
+    "taCode": null,
+    "phase": null
+   },
+   {
+    "id": "ex:ind-aml",
+    "label": "Acute myeloid leukaemia",
+    "type": [
+     "ex:Indication"
+    ],
+    "taCode": "TA.ONC.HEME.AML",
+    "phase": null
+   }
+  ],
+  "assertions": [
+   {
+    "s": "ex:ta-solid",
+    "p": "ex:partOf",
+    "o": "ex:ta-oncology",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ta-heme",
+    "p": "ex:partOf",
+    "o": "ex:ta-oncology",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ta-auto",
+    "p": "ex:partOf",
+    "o": "ex:ta-imm",
+    "by": "curator:immunology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ta-ndg",
+    "p": "ex:partOf",
+    "o": "ex:ta-neu",
+    "by": "curator:neuroscience",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-nsclc",
+    "p": "ex:partOf",
+    "o": "ex:ta-solid",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-brca",
+    "p": "ex:partOf",
+    "o": "ex:ta-solid",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-ra",
+    "p": "ex:inTherapeuticArea",
+    "o": "ex:ta-oncology",
+    "by": "rule:ta-misconfig",
+    "conf": 0.4
+   },
+   {
+    "s": "ex:ind-nsclc",
+    "p": "ex:inTherapeuticArea",
+    "o": "ex:ta-oncology",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-brca",
+    "p": "ex:inTherapeuticArea",
+    "o": "ex:ta-oncology",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-aml",
+    "p": "ex:inTherapeuticArea",
+    "o": "ex:ta-oncology",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:asset-lx101",
+    "p": "ex:targets",
+    "o": "ex:tgt-egfr",
+    "by": "scientist:m.khan",
+    "conf": 0.95
+   },
+   {
+    "s": "ex:asset-lx204",
+    "p": "ex:targets",
+    "o": "ex:tgt-her2",
+    "by": "scientist:m.khan",
+    "conf": 0.98
+   },
+   {
+    "s": "ex:asset-lx311",
+    "p": "ex:targets",
+    "o": "ex:tgt-flt3",
+    "by": "scientist:a.osei",
+    "conf": 0.9
+   },
+   {
+    "s": "ex:asset-lx402",
+    "p": "ex:targets",
+    "o": "ex:tgt-jak1",
+    "by": "scientist:a.osei",
+    "conf": 0.92
+   },
+   {
+    "s": "ex:asset-lx402",
+    "p": "ex:targets",
+    "o": "ex:tgt-il23",
+    "by": "agent:literature-scout",
+    "conf": 0.61
+   },
+   {
+    "s": "ex:asset-lx550",
+    "p": "ex:targets",
+    "o": "ex:tgt-app",
+    "by": "scientist:r.iyer",
+    "conf": 0.88
+   },
+   {
+    "s": "ex:trial-ns1",
+    "p": "ex:studiesIndication",
+    "o": "ex:ind-nsclc",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ns1",
+    "p": "ex:studiesAsset",
+    "o": "ex:asset-lx101",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-br1",
+    "p": "ex:studiesIndication",
+    "o": "ex:ind-brca",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-br1",
+    "p": "ex:studiesAsset",
+    "o": "ex:asset-lx204",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-am1",
+    "p": "ex:studiesIndication",
+    "o": "ex:ind-aml",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-am1",
+    "p": "ex:studiesAsset",
+    "o": "ex:asset-lx311",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ra1",
+    "p": "ex:studiesIndication",
+    "o": "ex:ind-ra",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ra1",
+    "p": "ex:studiesAsset",
+    "o": "ex:asset-lx402",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ad1",
+    "p": "ex:studiesIndication",
+    "o": "ex:ind-ad",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ad1",
+    "p": "ex:studiesAsset",
+    "o": "ex:asset-lx550",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ns1",
+    "p": "ex:conductedAt",
+    "o": "ex:site-01",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ns1",
+    "p": "ex:conductedAt",
+    "o": "ex:site-02",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-br1",
+    "p": "ex:conductedAt",
+    "o": "ex:site-03",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-am1",
+    "p": "ex:conductedAt",
+    "o": "ex:site-03",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:trial-ra1",
+    "p": "ex:conductedAt",
+    "o": "ex:site-02",
+    "by": "curator:clinical",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:pub-8841",
+    "p": "ex:citedIn",
+    "o": "ex:asset-lx101",
+    "by": "agent:literature-scout",
+    "conf": 0.74
+   },
+   {
+    "s": "ex:pub-8902",
+    "p": "ex:citedIn",
+    "o": "ex:asset-lx402",
+    "by": "agent:literature-scout",
+    "conf": 0.69
+   },
+   {
+    "s": "ex:ind-aml",
+    "p": "ex:partOf",
+    "o": "ex:ta-heme",
+    "by": "curator:oncology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-ra",
+    "p": "ex:partOf",
+    "o": "ex:ta-auto",
+    "by": "curator:immunology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-pso",
+    "p": "ex:partOf",
+    "o": "ex:ta-auto",
+    "by": "curator:immunology",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-ad",
+    "p": "ex:partOf",
+    "o": "ex:ta-ndg",
+    "by": "curator:neuroscience",
+    "conf": 1.0
+   },
+   {
+    "s": "ex:ind-t2d",
+    "p": "ex:partOf",
+    "o": "ex:ta-meta",
+    "by": "curator:metabolic",
+    "conf": 1.0
+   }
+  ]
+ },
+ "model": {
+  "name": "discovery_core",
+  "entities": [
+   {
+    "name": "asset",
+    "table": "dim_asset",
+    "pk": "asset_id",
+    "attributes": 4,
+    "description": "A molecule or biologic under development."
+   },
+   {
+    "name": "trial",
+    "table": "dim_trial",
+    "pk": "trial_id",
+    "attributes": 6,
+    "description": "A clinical study of one asset in one indication."
+   },
+   {
+    "name": "indication",
+    "table": "dim_indication",
+    "pk": "indication_id",
+    "attributes": 3,
+    "description": "A disease indication, resolved from the taxonomy."
+   },
+   {
+    "name": "enrolment",
+    "table": "fct_enrolment",
+    "pk": [
+     "trial_id",
+     "snapshot_date"
+    ],
+    "attributes": 5,
+    "description": "Daily enrolment snapshot per trial."
+   }
+  ],
+  "relationships": [
+   {
+    "from": "trial.asset_id",
+    "to": "asset.asset_id",
+    "cardinality": "many_to_one"
+   },
+   {
+    "from": "trial.indication_id",
+    "to": "indication.indication_id",
+    "cardinality": "many_to_one"
+   },
+   {
+    "from": "enrolment.trial_id",
+    "to": "trial.trial_id",
+    "cardinality": "many_to_one"
+   },
+   {
+    "from": "indication.ta_code",
+    "to": "taxonomy:therapeutic-area",
+    "cardinality": "many_to_one",
+    "note": "Resolved through the taxonomy",
+    "not a warehouse key. This is the seam.": null
+   }
+  ]
+ },
+ "layer": {
+  "name": "discovery_metrics",
+  "dimensions": [
+   {
+    "name": "therapeutic_area",
+    "description": "Top-level therapeutic area, resolved through the taxonomy rollup.",
+    "source": "indication.ta_code",
+    "resolution": "taxonomy_rollup",
+    "level": "area"
+   },
+   {
+    "name": "phase",
+    "description": "Trial phase.",
+    "source": "trial.phase"
+   },
+   {
+    "name": "modality",
+    "description": "Asset modality.",
+    "source": "asset.modality"
+   },
+   {
+    "name": "trial_status",
+    "source": "trial.status"
+   }
+  ],
+  "metrics": [
+   {
+    "name": "enrolled_patients",
+    "description": "Patients enrolled as of the latest snapshot per trial.",
+    "type": "sum",
+    "sql": "SUM(enrolment.enrolled)",
+    "grain": "trial",
+    "additive": true
+   },
+   {
+    "name": "planned_patients",
+    "description": "Planned enrolment as of the latest snapshot per trial.",
+    "type": "sum",
+    "sql": "SUM(enrolment.planned)",
+    "grain": "trial",
+    "additive": true
+   },
+   {
+    "name": "enrolment_ratio",
+    "description": "Enrolled divided by planned. NOT additive across trials.",
+    "type": "ratio",
+    "sql": "SUM(enrolment.enrolled)::numeric / NULLIF(SUM(enrolment.planned), 0)",
+    "additive": false,
+    "note": "A ratio of sums, never a sum of ratios. This distinction is the most common silent error an agent makes."
+   },
+   {
+    "name": "screen_failure_rate",
+    "description": "Screen failures divided by screens attempted.",
+    "type": "ratio",
+    "sql": "SUM(enrolment.screen_fails)::numeric / NULLIF(SUM(enrolment.screen_fails + enrolment.enrolled), 0)",
+    "additive": false
+   }
+  ],
+  "refusals": [
+   {
+    "when": "metric == enrolment_ratio and requested_grain == trial",
+    "reason": "A single-trial ratio is fine, but summing ratios across trials is not. Aggregate the numerator and denominator first."
+   },
+   {
+    "when": "dimension == therapeutic_area and level is null",
+    "reason": "Ask which level of the taxonomy the caller means; area and indication are different populations."
+   }
+  ],
+  "sql": "-- generated by pipeline/build.py from semantic/model.yml + semantic/layer.yml + the taxonomy\n-- metrics: enrolled_patients, planned_patients, enrolment_ratio\n-- dimensions: therapeutic_area, phase\nWITH taxonomy_rollup (ta_code, area_code) AS (\n  VALUES\n    ('TA.ONC', 'TA.ONC'),\n    ('TA.ONC.SOLID', 'TA.ONC'),\n    ('TA.ONC.HEME', 'TA.ONC'),\n    ('TA.ONC.SOLID.NSCLC', 'TA.ONC'),\n    ('TA.ONC.SOLID.BRCA', 'TA.ONC'),\n    ('TA.ONC.HEME.AML', 'TA.ONC'),\n    ('TA.IMM', 'TA.IMM'),\n    ('TA.IMM.AUTO', 'TA.IMM'),\n    ('TA.IMM.AUTO.RA', 'TA.IMM'),\n    ('TA.IMM.AUTO.PSO', 'TA.IMM'),\n    ('TA.NEU', 'TA.NEU'),\n    ('TA.NEU.NDG', 'TA.NEU'),\n    ('TA.NEU.NDG.AD', 'TA.NEU'),\n    ('TA.CARD', 'TA.CARD'),\n    ('TA.CARD.HF', 'TA.CARD'),\n    ('TA.META', 'TA.META'),\n    ('TA.META.T2D', 'TA.META'),\n    ('TA.RESP', 'TA.RESP'),\n    ('TA.RESP.ASTHMA', 'TA.RESP'),\n    ('TA.RARE', 'TA.RARE')\n)\nSELECT\n  rollup.area_code AS therapeutic_area,\n  trial.phase AS phase,\n  SUM(enrolment.enrolled) AS enrolled_patients,\n  SUM(enrolment.planned) AS planned_patients,\n  SUM(enrolment.enrolled)::numeric / NULLIF(SUM(enrolment.planned), 0) AS enrolment_ratio\nFROM\n  (SELECT trial_id, enrolled, planned, screen_fails FROM (\n     SELECT *, ROW_NUMBER() OVER (PARTITION BY trial_id ORDER BY snapshot_date DESC) AS rn\n     FROM fct_enrolment) t WHERE rn = 1) enrolment\n  JOIN dim_trial trial           ON trial.trial_id = enrolment.trial_id\n  JOIN dim_asset asset           ON asset.asset_id = trial.asset_id\n  JOIN dim_indication indication ON indication.indication_id = trial.indication_id\n  JOIN taxonomy_rollup rollup    ON rollup.ta_code = indication.ta_code\nGROUP BY 1, 2\nORDER BY 1"
+ },
+ "checks": [
+  {
+   "level": "warn",
+   "layer": "graph",
+   "msg": "Rheumatoid arthritis asserted in ex:ta-oncology by rule:ta-misconfig at confidence 0.4, but its taxonomy code is TA.IMM.AUTO.RA",
+   "detail": "The graph accepts the triple. Provenance is what makes it reviewable."
+  }
+ ],
+ "ancestors": {
+  "ex:ta-solid": [
+   "ex:ta-oncology"
+  ],
+  "ex:ta-heme": [
+   "ex:ta-oncology"
+  ],
+  "ex:ta-auto": [
+   "ex:ta-imm"
+  ],
+  "ex:ta-ndg": [
+   "ex:ta-neu"
+  ],
+  "ex:ind-nsclc": [
+   "ex:ta-oncology",
+   "ex:ta-solid"
+  ],
+  "ex:ind-brca": [
+   "ex:ta-oncology",
+   "ex:ta-solid"
+  ],
+  "ex:ind-ra": [
+   "ex:ta-auto",
+   "ex:ta-imm"
+  ],
+  "ex:ind-pso": [
+   "ex:ta-auto",
+   "ex:ta-imm"
+  ],
+  "ex:ind-ad": [
+   "ex:ta-ndg",
+   "ex:ta-neu"
+  ],
+  "ex:ind-t2d": [
+   "ex:ta-meta"
+  ],
+  "ex:ind-aml": [
+   "ex:ta-heme",
+   "ex:ta-oncology"
+  ]
+ }
+}

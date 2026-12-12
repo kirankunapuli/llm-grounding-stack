@@ -1,0 +1,51 @@
+# A semantic model is the entity-relationship view of the warehouse: what a thing
+# is, what identifies it, how it joins. No metrics, no logic. This is what an
+# engineer draws before anyone writes SQL, and what an agent needs in order to
+# know that trial.site_id points at site.id rather than at a region code.
+version: 1
+name: discovery_core
+entities:
+  asset:
+    table: dim_asset
+    primary_key: asset_id
+    description: A molecule or biologic under development.
+    attributes:
+      asset_id:   {type: string, description: Stable identifier}
+      asset_name: {type: string, description: Display name}
+      modality:   {type: string, description: small_molecule | biologic | cell_therapy}
+      ta_code:    {type: string, description: FK into the therapeutic-area taxonomy}
+  trial:
+    table: dim_trial
+    primary_key: trial_id
+    description: A clinical study of one asset in one indication.
+    attributes:
+      trial_id:     {type: string}
+      asset_id:     {type: string, description: FK -> asset.asset_id}
+      indication_id: {type: string, description: FK -> indication.indication_id}
+      phase:        {type: string}
+      start_date:   {type: date}
+      status:       {type: string, description: recruiting | active | completed | terminated}
+  indication:
+    table: dim_indication
+    primary_key: indication_id
+    description: A disease indication, resolved from the taxonomy.
+    attributes:
+      indication_id: {type: string}
+      ta_code:       {type: string, description: FK into the therapeutic-area taxonomy}
+      label:         {type: string}
+  enrolment:
+    table: fct_enrolment
+    primary_key: [trial_id, snapshot_date]
+    description: Daily enrolment snapshot per trial.
+    attributes:
+      trial_id:      {type: string, description: FK -> trial.trial_id}
+      snapshot_date: {type: date}
+      planned:       {type: integer}
+      enrolled:      {type: integer}
+      screen_fails:  {type: integer}
+relationships:
+  - {from: trial.asset_id, to: asset.asset_id, cardinality: many_to_one}
+  - {from: trial.indication_id, to: indication.indication_id, cardinality: many_to_one}
+  - {from: enrolment.trial_id, to: trial.trial_id, cardinality: many_to_one}
+  - {from: indication.ta_code, to: "taxonomy:therapeutic-area", cardinality: many_to_one,
+     note: Resolved through the taxonomy, not a warehouse key. This is the seam.}

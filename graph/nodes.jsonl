@@ -1,0 +1,36 @@
+{"id":"ex:ta-oncology","type":["ex:DiseaseArea"],"label":"Oncology","taCode":"TA.ONC"}
+{"id":"ex:ta-solid","type":["ex:DiseaseArea"],"label":"Solid tumour","taCode":"TA.ONC.SOLID"}
+{"id":"ex:ta-heme","type":["ex:DiseaseArea"],"label":"Haematologic malignancy","taCode":"TA.ONC.HEME"}
+{"id":"ex:ta-imm","type":["ex:DiseaseArea"],"label":"Immunology","taCode":"TA.IMM"}
+{"id":"ex:ta-auto","type":["ex:DiseaseArea"],"label":"Autoimmune disease","taCode":"TA.IMM.AUTO"}
+{"id":"ex:ta-neu","type":["ex:DiseaseArea"],"label":"Neuroscience","taCode":"TA.NEU"}
+{"id":"ex:ta-ndg","type":["ex:DiseaseArea"],"label":"Neurodegeneration","taCode":"TA.NEU.NDG"}
+{"id":"ex:ta-meta","type":["ex:DiseaseArea"],"label":"Metabolic","taCode":"TA.META"}
+{"id":"ex:ind-nsclc","type":["ex:OncologyIndication","ex:Indication"],"label":"Non-small cell lung carcinoma","taCode":"TA.ONC.SOLID.NSCLC"}
+{"id":"ex:ind-brca","type":["ex:OncologyIndication","ex:Indication"],"label":"Breast carcinoma","taCode":"TA.ONC.SOLID.BRCA"}
+{"id":"ex:ind-ra","type":["ex:Indication"],"label":"Rheumatoid arthritis","taCode":"TA.IMM.AUTO.RA"}
+{"id":"ex:ind-pso","type":["ex:Indication"],"label":"Plaque psoriasis","taCode":"TA.IMM.AUTO.PSO"}
+{"id":"ex:ind-ad","type":["ex:Indication"],"label":"Alzheimer disease","taCode":"TA.NEU.NDG.AD"}
+{"id":"ex:ind-t2d","type":["ex:Indication"],"label":"Type 2 diabetes","taCode":"TA.META.T2D"}
+{"id":"ex:tgt-egfr","type":["ex:Gene","ex:Target"],"label":"EGFR"}
+{"id":"ex:tgt-her2","type":["ex:Gene","ex:Target"],"label":"ERBB2"}
+{"id":"ex:tgt-flt3","type":["ex:Gene","ex:Target"],"label":"FLT3"}
+{"id":"ex:tgt-jak1","type":["ex:Protein","ex:Target"],"label":"JAK1"}
+{"id":"ex:tgt-il23","type":["ex:Protein","ex:Target"],"label":"IL-23"}
+{"id":"ex:tgt-app","type":["ex:Protein","ex:Target"],"label":"APP"}
+{"id":"ex:asset-lx101","type":["ex:Molecule"],"label":"LX-101"}
+{"id":"ex:asset-lx204","type":["ex:Biologic"],"label":"LX-204"}
+{"id":"ex:asset-lx311","type":["ex:Molecule"],"label":"LX-311"}
+{"id":"ex:asset-lx402","type":["ex:Biologic"],"label":"LX-402"}
+{"id":"ex:asset-lx550","type":["ex:Molecule"],"label":"LX-550"}
+{"id":"ex:trial-ns1","type":["ex:Trial"],"label":"LX-101-201","phase":"phase-2"}
+{"id":"ex:trial-br1","type":["ex:Trial"],"label":"LX-204-301","phase":"phase-3"}
+{"id":"ex:trial-am1","type":["ex:Trial"],"label":"LX-311-101","phase":"phase-1"}
+{"id":"ex:trial-ra1","type":["ex:Trial"],"label":"LX-402-206","phase":"phase-2"}
+{"id":"ex:trial-ad1","type":["ex:Trial"],"label":"LX-550-102","phase":"phase-1"}
+{"id":"ex:site-01","type":["ex:Site"],"label":"Site 01, Boston"}
+{"id":"ex:site-02","type":["ex:Site"],"label":"Site 02, Manchester"}
+{"id":"ex:site-03","type":["ex:Site"],"label":"Site 03, Basel"}
+{"id":"ex:pub-8841","type":["ex:Publication"],"label":"EGFR T790M resistance in NSCLC","year":2024}
+{"id":"ex:pub-8902","type":["ex:Publication"],"label":"JAK1 selectivity across the kinome","year":2025}
+{"id":"ex:ind-aml","type":["ex:Indication"],"label":"Acute myeloid leukaemia","taCode":"TA.ONC.HEME.AML"}

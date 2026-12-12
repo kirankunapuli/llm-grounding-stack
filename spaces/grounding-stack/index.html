@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The grounding stack · taxonomy, ontology, knowledge graph, semantic model, semantic layer</title>
+<meta name="description" content="A working reference for five things data teams call the semantic layer, with a pharma drug-discovery example: what each layer contains, what it can answer, and what it gives an LLM agent.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header wrap">
+  <a class="brand" href="#">Grounding stack <span aria-hidden="true">/</span> taxonomy → ontology → graph → model → layer</a>
+  <nav aria-label="Sections">
+    <a href="#ladder">ladder</a>
+    <a href="#ask">ask</a>
+    <a href="#taxonomy">taxonomy</a>
+    <a href="#ontology">ontology</a>
+    <a href="#graph">graph</a>
+    <a href="#layer">layer</a>
+    <a href="#agents">agents</a>
+    <a href="#limits">limits</a>
+    <button class="theme" id="theme" type="button" aria-label="Toggle colour theme">theme</button>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="paper-intro wrap">
+  <h1>Five things everyone calls &ldquo;the semantic layer&rdquo; &mdash; and what each one actually gives an AI agent.</h1>
+  <p class="author">An independent reference, built by Kiran Kunapuli</p>
+  <p>
+    &ldquo;We&rsquo;re building a semantic layer&rdquo; can mean a renamed spreadsheet, a metrics
+    catalogue, a SKOS thesaurus, an OWL ontology, or a knowledge graph. They are not
+    interchangeable, they are not ordered by sophistication, and they fail differently.
+    This page defines each one against a pharmaceutical running example, ships the
+    artifacts so the definitions are checkable, and ends at the question that actually
+    matters now: <em>which of these does a model need in order to act correctly?</em>
+  </p>
+
+  <div class="stats">
+    <div class="stat"><b id="s-layers">5</b><span>layers, each with a distinct unit of content</span></div>
+    <div class="stat"><b id="s-tax">—</b><span>taxonomy terms, behind <span id="s-alt">—</span> alternate labels</span></div>
+    <div class="stat"><b id="s-onto">—</b><span>OWL classes and properties, with real logical commitments</span></div>
+    <div class="stat"><b id="s-graph">—</b><span>graph edges, of which <span id="s-inferred">—</span> the reasoner had to derive</span></div>
+  </div>
+
+  <p class="caveat">
+    <b>What this is.</b> A reference resource plus a small, runnable example. Every taxonomy
+    term, ontology axiom, graph edge and metric is a file in the repo; every number on this
+    page is emitted by <code>pipeline/build.py</code> after validating those files. Drug names,
+    assets and trials are fictitious. The vocabularies are modelled on public standards
+    (MeSH, SNOMED CT, ChEBI, OBO ontologies) but none of them is reproduced here.
+  </p>
+</div>
+
+<section class="section technical wrap" id="ladder">
+  <div class="section-heading">
+    <h2>The ladder</h2>
+    <p>Five artifacts, five different jobs. Read the &ldquo;question it answers&rdquo; column first &mdash; if two rows answer the same question, you only need one of them.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <caption>Ordered by what they commit to, not by difficulty. A knowledge graph without an ontology is a pile of edges; an ontology without a graph is a promise nobody has kept.</caption>
+      <thead><tr><th>layer</th><th>question it answers</th><th>unit of content</th><th>formalism</th><th>what breaks without it</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>Taxonomy</b></td>
+          <td>What is this called, and what is its parent?</td>
+          <td>a term, with synonyms and one parent</td>
+          <td>tree, SKOS concept scheme</td>
+          <td>Two teams mean different things by <i>NSCLC</i>; counts don&rsquo;t add up.</td>
+        </tr>
+        <tr>
+          <td><b>Ontology</b></td>
+          <td>What kind of thing is this, and what follows logically from that?</td>
+          <td>a class, a property, a restriction</td>
+          <td>OWL / description logic</td>
+          <td>You can say <i>part of</i> but not <i>transitively</i>, so roll-ups are hand-written SQL that drifts.</td>
+        </tr>
+        <tr>
+          <td><b>Knowledge graph</b></td>
+          <td>Which specific things are related, and who says so?</td>
+          <td>a subject–predicate–object edge with provenance</td>
+          <td>RDF / property graph</td>
+          <td>Answers live in six systems; the join is a human.</td>
+        </tr>
+        <tr>
+          <td><b>Semantic model</b></td>
+          <td>What is an entity, what identifies it, how does it join?</td>
+          <td>entity, key, relationship</td>
+          <td>dimensional model, ER diagram</td>
+          <td>Every analyst re-derives the same joins, slightly differently.</td>
+        </tr>
+        <tr>
+          <td><b>Semantic layer</b></td>
+          <td>What does this metric mean, exactly, for every consumer?</td>
+          <td>metric, dimension, filter, refusal</td>
+          <td>metrics spec compiling to SQL</td>
+          <td>Two dashboards disagree; an agent invents its own average.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Where people conflate them</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>The four sentences you will hear in the first ten minutes of a data-platform review, and what they actually describe.</caption>
+      <thead><tr><th>what gets said</th><th>what it usually means</th><th>what is missing</th></tr></thead>
+      <tbody>
+        <tr><td>&ldquo;Our semantic layer is dbt.&rdquo;</td><td>A semantic model with naming conventions.</td><td>Metric definitions with refusals, so ratio-of-sums is enforced rather than remembered.</td></tr>
+        <tr><td>&ldquo;We have an ontology.&rdquo;</td><td>A taxonomy in Protégé, exported as SKOS.</td><td>Restrictions. Without them it answers &ldquo;what is it called&rdquo;, not &ldquo;what follows&rdquo;.</td></tr>
+        <tr><td>&ldquo;Our knowledge graph has 40M triples.&rdquo;</td><td>An integration graph, often schema-light.</td><td>Provenance per edge, and a class discipline to validate against.</td></tr>
+        <tr><td>&ldquo;The LLM will just read the schema.&rdquo;</td><td>Text-to-SQL over raw tables.</td><td>Any guarantee that two runs of the same question produce the same number.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section technical wrap" id="ask">
+  <div class="section-heading">
+    <h2>Ask the stack</h2>
+    <p>One question, traced through the layers it needs. The point is the <em>minimum</em> set &mdash; most requests need two layers, and the expensive ones need the last two.</p>
+  </div>
+  <div class="lab">
+    <div class="lab-body" style="grid-template-columns: minmax(0,1fr)">
+      <label class="lab-field">question
+        <span id="ask-select-wrap" style="display:block"></span>
+      </label>
+    </div>
+    <div class="lab-out split" style="grid-template-columns: repeat(2, minmax(0,1fr))">
+      <div><b>what answers it</b><div id="ask-path"></div></div>
+      <div><b>what each step returns</b><div id="ask-steps"></div></div>
+    </div>
+    <p class="lab-verdict" id="ask-verdict">Pick a question.</p>
+  </div>
+</section>
+
+<section class="section technical wrap" id="taxonomy">
+  <div class="section-heading">
+    <h2>Taxonomy</h2>
+    <p>A tree of labels with synonyms. Cheap, boring, and the single highest-value artifact in the stack &mdash; because it is what turns free text into a countable thing.</p>
+  </div>
+  <div class="lab">
+    <div class="lab-body" style="grid-template-columns: minmax(0,1fr)">
+      <label class="lab-field" for="syn-input">resolve a term
+        <input class="lab-input" id="syn-input" value="NSCLC" spellcheck="false" autocomplete="off">
+      </label>
+    </div>
+    <p class="lab-verdict" id="syn-verdict">Type a label or a synonym.</p>
+    <p class="lab-caption">Exact match against <span id="syn-count">—</span> registered strings: <span id="s-tax2">—</span> preferred labels plus <span id="s-alt2">—</span> alternates and misspellings.</p>
+  </div>
+
+  <div class="tree" id="tree"></div>
+
+  <p>
+    Three properties matter and are all visible above. <b>One parent</b>: a term lives in exactly
+    one place, so a roll-up is a walk up the tree, not a judgement call. <b>Many strings</b>:
+    <code>NSCLC</code>, <code>non small cell lung cancer</code> and <code>non-small-cell lung
+    carcinoma</code> collapse to one code, which is what makes a count reproducible.
+    <b>No logic</b>: the tree cannot tell you that an indication <i>part of</i> a sub-area is
+    <i>part of</i> the area above it. That is the next layer&rsquo;s job, and the reason a
+    taxonomy alone produces hand-written roll-up SQL.
+  </p>
+</section>
+
+<section class="section technical wrap" id="ontology">
+  <div class="section-heading">
+    <h2>Ontology</h2>
+    <p>A taxonomy plus commitments: transitive properties, inverse properties, and classes that are <em>defined</em> by a restriction rather than by a label.</p>
+  </div>
+
+  <div class="example-grid">
+    <div class="example">
+      <figcaption>What a taxonomy can say</figcaption>
+      <pre><code>TA.ONC.SOLID.NSCLC
+  label: Non-small cell lung carcinoma
+  parent: TA.ONC.SOLID</code></pre>
+    </div>
+    <div class="example">
+      <figcaption>What an ontology adds</figcaption>
+      <pre><code>ex:partOf a owl:TransitiveProperty .
+ex:targets owl:inverseOf ex:targetedBy .
+ex:OncologyIndication owl:equivalentClass
+  [ owl:onProperty ex:inTherapeuticArea ;
+    owl:hasValue ex:ta-oncology ] .</code></pre>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>The commitments, and the inference each one licenses.</caption>
+      <thead><tr><th>declaration</th><th>what it lets a system conclude</th><th>edges derived here</th></tr></thead>
+      <tbody id="onto-facts"></tbody>
+    </table>
+  </div>
+
+  <h3>Classes</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>class</th><th>superclass</th></tr></thead>
+      <tbody id="onto-classes"></tbody>
+    </table>
+  </div>
+
+  <h3>Asserted vs inferred</h3>
+  <div class="lab">
+    <div class="lab-out split" style="grid-template-columns: repeat(3, minmax(0,1fr))">
+      <div><b>asserted</b><span id="inf-asserted">—</span></div>
+      <div><b>inferred</b><span id="inf-count">—</span></div>
+      <div><b>closure</b><span id="inf-closure">—</span></div>
+    </div>
+    <div class="table-wrap" style="margin:0">
+      <table>
+        <caption>Edges that exist only because of a declaration. A taxonomy cannot produce a single row of this table.</caption>
+        <thead><tr><th>subject</th><th>predicate</th><th>object</th><th>rule</th></tr></thead>
+        <tbody id="inf-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p>
+    The last row is the interesting one. <code>ex:ind-aml</code> is asserted only as an
+    <code>Indication</code>; it becomes an <code>OncologyIndication</code> because the ontology
+    says that class is <em>equivalent to</em> being an indication in the oncology area. Nothing
+    in the graph says &ldquo;AML is oncology&rdquo; &mdash; the classifier is derived. That is the
+    difference between a vocabulary and a logic, and it is why the same question asked of a
+    taxonomy gets a lookup while asked of an ontology it gets a proof.
+  </p>
+</section>
+
+<section class="section technical wrap" id="graph">
+  <div class="section-heading">
+    <h2>Knowledge graph</h2>
+    <p>Instances, not classes. Here the abstractions meet data: this asset, that target, this trial, that site &mdash; each edge carrying who asserted it and how sure they were.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="g-nodes">—</b><span>nodes across four class types</span></div>
+    <div class="stat"><b id="g-asserted">—</b><span>asserted edges with provenance</span></div>
+    <div class="stat"><b id="g-preds">—</b><span>predicates in use</span></div>
+    <div class="stat"><b id="g-flags">—</b><span>provenance finding raised by validation</span></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Every asserted edge, grouped by predicate. Confidence is part of the edge, not metadata about the file.</caption>
+      <thead><tr><th>predicate</th><th>subject</th><th>object</th><th>asserted by</th><th>conf.</th></tr></thead>
+      <tbody id="graph-body"></tbody>
+    </table>
+  </div>
+
+  <div id="graph-flag"></div>
+
+  <p>
+    The flagged edge is the whole argument for putting provenance <em>inside</em> the graph rather
+    than in a spreadsheet beside it. A misconfigured rule asserted that rheumatoid arthritis sits
+    in oncology. The graph accepted it &mdash; a graph accepts anything its predicates allow. What
+    made it reviewable was the two fields next to it: <code>by: rule:ta-misconfig</code> and
+    <code>conf: 0.4</code>. A validator can find that. A triple store alone cannot.
+  </p>
+  <p>
+    This is also where agent-authored statements belong. An LLM extracting &ldquo;LX-402 also hits
+    IL-23&rdquo; from a paper should not write a bare fact &mdash; it should write an edge with its own
+    identity, a confidence, and a review state, so the next agent can decide whether to trust it.
+  </p>
+</section>
+
+<section class="section technical wrap" id="layer">
+  <div class="section-heading">
+    <h2>Semantic model and semantic layer</h2>
+    <p>The model says what exists and how it joins. The layer says what the numbers mean. Both are boring until something asks a question in English.</p>
+  </div>
+
+  <h3>The model: entities and joins</h3>
+  <div class="cards" id="model-cards"></div>
+
+  <h3>The layer: metrics, and what it refuses</h3>
+  <div class="table-wrap">
+    <table>
+      <caption>Four metrics. The ratio is the one that matters: it is defined as a ratio of sums, and marked non-additive so no consumer can average it.</caption>
+      <thead><tr><th>metric</th><th>type</th><th>additive</th><th>definition</th></tr></thead>
+      <tbody id="metric-body"></tbody>
+    </table>
+  </div>
+
+  <div class="example">
+    <figcaption>Compiled from <code>semantic/layer.yml</code> + <code>semantic/model.yml</code> + the taxonomy</figcaption>
+    <pre><code id="sql"></code></pre>
+  </div>
+  <p>
+    Two things in that SQL are not SQL questions. The <code>taxonomy_rollup</code> CTE is
+    generated from the taxonomy file, so the roll-up from indication to therapeutic area is
+    maintained once rather than in every query. The ratio is
+    <code>SUM(numerator) / SUM(denominator)</code> &mdash; never an average of ratios, which is the
+    most common silent error in a metric layer and the one an agent makes by default when it
+    sees a column called <code>rate</code>.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Refusals the layer declares. A layer that cannot refuse is a text-to-SQL surface with better branding.</caption>
+      <thead><tr><th>condition</th><th>reason</th></tr></thead>
+      <tbody id="refusal-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section technical wrap" id="agents">
+  <div class="section-heading">
+    <h2>What this gives an LLM agent</h2>
+    <p>The stack is not there to make dashboards prettier. It is the difference between an agent that can act and one that can only sound plausible.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Each layer removes one specific agent failure. Without it, the failure is not an error message &mdash; it is a confident wrong answer.</caption>
+      <thead><tr><th>agent failure</th><th>layer that prevents it</th><th>how</th></tr></thead>
+      <tbody>
+        <tr><td>Resolves &ldquo;NSCLC&rdquo; to a different thing each run</td><td>Taxonomy</td><td>Fuzzy text becomes one code before any query is built.</td></tr>
+        <tr><td>Writes a roll-up by guessing which column is the area</td><td>Ontology + taxonomy</td><td>The roll-up relation is declared and materialised, not inferred from names.</td></tr>
+        <tr><td>Averages a ratio column</td><td>Semantic layer</td><td>Metric type and additivity are declared; the compiler refuses the wrong shape.</td></tr>
+        <tr><td>Joins trial to site on the wrong key</td><td>Semantic model</td><td>Relationships are declared with cardinality, so the join is looked up.</td></tr>
+        <tr><td>Asserts a relationship it read in one abstract</td><td>Knowledge graph</td><td>Edges carry provenance and confidence; low confidence is reviewable, not authoritative.</td></tr>
+        <tr><td>Answers a different question than asked, fluently</td><td>Refusals</td><td>Ambiguity is a declared condition, not an opportunity to improvise.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The tool contract</h3>
+  <p>
+    An agent does not need the whole stack in its context. It needs three tools and one
+    discipline: resolve names before querying, query only declared metrics, and cite edges
+    rather than restating them.
+  </p>
+
+  <div class="example-grid">
+    <div class="example">
+      <figcaption>1 &mdash; resolve free text to a code</figcaption>
+      <pre><code>resolve_term("non small cell lung cancer")
+-> {code: "TA.ONC.SOLID.NSCLC",
+    label: "Non-small cell lung carcinoma",
+    matched: "non small cell lung cancer",
+    ancestors: ["TA.ONC.SOLID", "TA.ONC"]}</code></pre>
+    </div>
+    <div class="example">
+      <figcaption>2 &mdash; query a declared metric</figcaption>
+      <pre><code>query_metric(metric="enrolment_ratio",
+             dimensions=["therapeutic_area","phase"],
+             filters={therapeutic_area: "TA.ONC"})
+-> rows, plus the compiled SQL, plus
+   the refusal if the grain is illegal</code></pre>
+    </div>
+    <div class="example">
+      <figcaption>3 &mdash; read edges, not prose</figcaption>
+      <pre><code>neighbours("ex:asset-lx101", predicate="ex:targets")
+-> [{target: "ex:tgt-egfr",
+     by: "scientist:m.khan", conf: 0.95},
+    {target: "ex:tgt-egfr",
+     by: "rule:inverse-closure", inferred: true}]</code></pre>
+    </div>
+    <div class="example">
+      <figcaption>What the agent must never do</figcaption>
+      <pre><code>SELECT AVG(enrolment_ratio)  -- no
+SELECT SUM(enrolled)/SUM(planned)  -- yes
+assert(asset, studiesIndication, "NSCLC")
+  -- no: cite the trial's indication edge instead</code></pre>
+    </div>
+  </div>
+
+  <div class="lab">
+    <div class="lab-body" style="grid-template-columns: minmax(0,1fr)">
+      <div>
+        <h3 style="font-size:.87rem">A traced run</h3>
+        <p class="chips-note">The same question from the panel above, with the calls an agent would make. Values are read from the files in this repo.</p>
+      </div>
+    </div>
+    <div class="lab-out" style="grid-template-columns:minmax(0,1fr)">
+      <pre class="trace" id="agent-trace">—</pre>
+    </div>
+    <p class="lab-caption">Nothing here is a model call. It is the deterministic substrate a model call needs in order to be checkable.</p>
+  </div>
+
+  <p>
+    The honest framing for a data-governance audience: the numeric part of an agent is
+    solved by the layer, the meaning part by the taxonomy and ontology, the evidence part by
+    the graph. What is left for the model is language &mdash; turning a question into those
+    three calls, and turning the results back into an answer a human will check. That is a
+    much smaller job than &ldquo;let the LLM figure out the schema&rdquo;, and it is the only
+    version that survives an audit.
+  </p>
+</section>
+
+<section class="section technical wrap" id="limits">
+  <div class="section-heading">
+    <h2>What this does not show</h2>
+    <p>Read before quoting any of it.</p>
+  </div>
+  <ul class="release-list">
+    <li><b>Small on purpose.</b> 20 taxonomy terms, 36 graph nodes, 4 metrics. Large enough to demonstrate every mechanism, far too small to say anything about performance or cost at scale.</li>
+    <li><b>No triple store, no reasoner engine.</b> The inference is a forward-chaining loop in <code>pipeline/build.py</code> over three declared rules. A real deployment uses OWL-RL or a datalog engine, and the answers may differ at the edges where OWL is undecidable or where you choose a profile.</li>
+    <li><b>Fictitious content.</b> Assets, trials, sites and people are invented. Standard vocabularies are referenced, not reproduced, and no licensed terminology (SNOMED CT, MedDRA) is included.</li>
+    <li><b>No licensed ontologies.</b> Real pharma work sits on MeSH, ChEBI, GO, MONDO, MedDRA, and internal compound registries. Mapping between them is the actual hard part, and it is out of scope here.</li>
+    <li><b>Governance is sketched, not solved.</b> Provenance fields and one validation finding demonstrate the mechanism. Stewardship, review workflow, versioning of terms, and deprecation are organisational problems a demo cannot settle.</li>
+    <li><b>No evaluation of an agent.</b> The tool contract is defined and traced, but no model was run against it and no accuracy is claimed. The claim is narrower: these artifacts make the deterministic part checkable.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <div class="foot-grid">
+    <div>
+      <h4>Pipeline</h4>
+      <p>
+        <code>taxonomy/therapeutic-area.yml</code> &rarr; <code>ontology/discovery.ttl</code> &rarr;
+        <code>graph/*.jsonl</code> &rarr; <code>semantic/model.yml</code> &rarr;
+        <code>semantic/layer.yml</code> &rarr; <code>pipeline/build.py</code>. Validation and
+        inference both run at build time; the page reads only <code>data.json</code>.
+      </p>
+    </div>
+    <div>
+      <h4>Built with</h4>
+      <ul>
+        <li>OWL 2 and SKOS, hand-written</li>
+        <li>RDF-style triples as JSONL, so the reasoner is readable</li>
+        <li>Python: PyYAML, a 60-line forward-chaining loop</li>
+        <li>A static Space, no server, no runtime dependencies</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Standards referenced</h4>
+      <ul>
+        <li><a href="https://www.w3.org/TR/owl2-overview/">OWL 2</a> &mdash; classes, restrictions, property characteristics</li>
+        <li><a href="https://www.w3.org/TR/skos-reference/">SKOS</a> &mdash; concept schemes, preferred and alternate labels</li>
+        <li><a href="https://www.w3.org/TR/rdf11-concepts/">RDF 1.1</a> &mdash; triples and named graphs</li>
+        <li><a href="https://www.w3.org/TR/prov-o/">PROV-O</a> &mdash; the vocabulary provenance fields here imitate</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Elsewhere</h4>
+      <ul>
+        <li><a href="https://github.com/kirankunapuli/llm-grounding-stack">Source code</a></li>
+        <li><a href="https://github.com/kirankunapuli">Other experiments</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot-note">
+    An independent reference. Fictitious drug-discovery content; public standards referenced, never reproduced.
+    Built by <a href="https://github.com/kirankunapuli">Kiran Kunapuli</a>.
+  </p>
+</footer>
+
+<a class="totop" href="#" id="totop">top</a>
+<script type="module" src="app.js"></script>
+</body>
+</html>
