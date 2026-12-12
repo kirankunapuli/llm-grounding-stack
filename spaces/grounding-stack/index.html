@@ -20,6 +20,7 @@
     <a href="#graph">graph</a>
     <a href="#layer">layer</a>
     <a href="#agents">agents</a>
+    <a href="#sequence">sequence</a>
     <a href="#limits">limits</a>
     <button class="theme" id="theme" type="button" aria-label="Toggle colour theme">theme</button>
   </nav>
@@ -122,7 +123,7 @@
 <section class="section technical wrap" id="ask">
   <div class="section-heading">
     <h2>Ask the stack</h2>
-    <p>One question, traced through the layers it needs. The point is the <em>minimum</em> set &mdash; most requests need two layers, and the expensive ones need the last two.</p>
+    <p>One question, traced through the layers it needs. The point is the <em>minimum</em> set &mdash; most requests need two layers, and the expensive ones need the graph and the metric layer.</p>
   </div>
   <div class="lab">
     <div class="lab-body" style="grid-template-columns: minmax(0,1fr)">
@@ -184,8 +185,10 @@
       <pre><code>ex:partOf a owl:TransitiveProperty .
 ex:targets owl:inverseOf ex:targetedBy .
 ex:OncologyIndication owl:equivalentClass
-  [ owl:onProperty ex:inTherapeuticArea ;
-    owl:hasValue ex:ta-oncology ] .</code></pre>
+  [ owl:onProperty ex:partOf ;
+    owl:hasValue ex:ta-oncology ] .
+# read with partOf transitive: any Indication whose
+# closure reaches the oncology area is an OncologyIndication</code></pre>
     </div>
   </div>
 
@@ -223,11 +226,13 @@ ex:OncologyIndication owl:equivalentClass
 
   <p>
     The last row is the interesting one. <code>ex:ind-aml</code> is asserted only as an
-    <code>Indication</code>; it becomes an <code>OncologyIndication</code> because the ontology
-    says that class is <em>equivalent to</em> being an indication in the oncology area. Nothing
-    in the graph says &ldquo;AML is oncology&rdquo; &mdash; the classifier is derived. That is the
-    difference between a vocabulary and a logic, and it is why the same question asked of a
-    taxonomy gets a lookup while asked of an ontology it gets a proof.
+    <code>Indication</code>. There is no edge that says AML is oncology either &mdash; the graph
+    says AML <i>part of</i> haematologic malignancy, and that <i>part of</i> oncology. The class
+    membership follows because the ontology declares the relation transitive and defines
+    <code>OncologyIndication</code> as any indication whose closure reaches the oncology area.
+    Delete the ontology and those two edges still exist; nothing, however, declares that
+    following them means anything. That is the difference between a vocabulary and a logic: the
+    same question gets a lookup from a taxonomy and a proof from an ontology.
   </p>
 </section>
 
@@ -238,7 +243,7 @@ ex:OncologyIndication owl:equivalentClass
   </div>
 
   <div class="stats">
-    <div class="stat"><b id="g-nodes">—</b><span>nodes across four class types</span></div>
+    <div class="stat"><b id="g-nodes">—</b><span>nodes across <span id="g-types">—</span> asserted class types</span></div>
     <div class="stat"><b id="g-asserted">—</b><span>asserted edges with provenance</span></div>
     <div class="stat"><b id="g-preds">—</b><span>predicates in use</span></div>
     <div class="stat"><b id="g-flags">—</b><span>provenance finding raised by validation</span></div>
@@ -391,6 +396,71 @@ assert(asset, studiesIndication, "NSCLC")
     much smaller job than &ldquo;let the LLM figure out the schema&rdquo;, and it is the only
     version that survives an audit.
   </p>
+</section>
+
+<section class="section technical wrap" id="sequence">
+  <div class="section-heading">
+    <h2>Sequencing it in a real programme</h2>
+    <p>The order matters more than the tooling. Every step here is useful on its own, and each one makes the next cheaper. Doing them in the other order is how programmes buy a graph database and then discover nobody agreed on what a &ldquo;target&rdquo; is.</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <caption>Six steps, with the artifact that proves each one happened. Nothing here requires a specific vendor.</caption>
+      <thead><tr><th>#</th><th>step</th><th>artifact that proves it</th><th>owner</th><th>what it unblocks</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><b>One taxonomy per contested noun.</b> Therapeutic area, modality, trial phase, and the handful of dimensions every report slices by. Two levels is often enough to start.</td>
+          <td>A versioned file with codes, preferred labels and alternate labels. Not a wiki page.</td>
+          <td>Data governance, with domain curators</td>
+          <td>Any count that has to reconcile across systems.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><b>The semantic model of the systems you already have.</b> Entities, keys, and the joins a person currently performs by hand.</td>
+          <td>An entity/relationship file with cardinality, reviewed by the teams that own the tables.</td>
+          <td>Data engineering</td>
+          <td>Reusable joins; the first honest picture of duplication.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><b>Metrics with refusals.</b> Ten metrics, each with a definition, a grain, an additivity flag, and the cases it declines to answer.</td>
+          <td>A metrics spec that compiles to SQL, plus the compiler or the BI tool&rsquo;s equivalent.</td>
+          <td>Analytics engineering, with finance or clinical sign-off</td>
+          <td>One number per question. This is the step that visibly pays for itself.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><b>Ontology only where logic is needed.</b> Not everything. Pick the relations that are actually transitive or inverse in your domain &mdash; part-of hierarchies, target&ndash;asset, compound&ndash;assay.</td>
+          <td>A small OWL or SHACL module with tests: assert two edges, check the closure.</td>
+          <td>Ontology or knowledge engineering, often one or two people</td>
+          <td>Roll-ups and reverse queries without hand-written SQL.</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><b>Graph the integration, not the world.</b> Start where the answer is currently a human joining six exports: asset &rarr; target &rarr; indication &rarr; trial &rarr; site.</td>
+          <td>Edges with provenance and confidence, plus the validation that rejects undeclared predicates.</td>
+          <td>Data engineering + curation</td>
+          <td>Questions that need evidence, not just aggregation.</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><b>Publish the tools, not the tables.</b> Three agent-facing calls: resolve a term, query a declared metric, read edges with provenance.</td>
+          <td>Working calls with refusals, plus an eval set of questions with known answers.</td>
+          <td>Data platform, with the AI team as consumer</td>
+          <td>Agents that can be checked. The alternative is text-to-SQL and hope.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Three things that decide whether it survives</h3>
+  <ul class="release-list">
+    <li><b>Alternate labels are the product.</b> A taxonomy with one label per term is a spreadsheet with extra steps. The value is in the 43 alternates: they are what makes free text countable. Budget curation time for synonyms, not for drawing the tree.</li>
+    <li><b>Every artifact must be a file in version control.</b> An ontology that lives in a modelling tool&rsquo;s proprietary database cannot be diffed, reviewed, or tested, and will be abandoned at the first reorg.</li>
+    <li><b>Refusals are a governance control, not a limitation.</b> The layer that says &ldquo;I will not average this&rdquo; is the one an auditor can trust. A layer that answers everything is a layer nobody can sign off.</li>
+  </ul>
 </section>
 
 <section class="section technical wrap" id="limits">

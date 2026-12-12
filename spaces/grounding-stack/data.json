@@ -431,6 +431,7 @@
  },
  "graph": {
   "nodes": 36,
+  "class_types": 11,
   "asserted": 38,
   "inferred": 13,
   "closure": 17,

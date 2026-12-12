@@ -33,7 +33,7 @@ taxonomy/therapeutic-area.yml    20 terms, 3 levels, 43 alternate labels
 ontology/discovery.ttl           14 OWL classes, 10 object + 3 annotation properties,
                                  transitive partOf, inverse targets/targetedBy,
                                  one class defined by restriction
-graph/nodes.jsonl                36 instances across 4 class types
+graph/nodes.jsonl                36 instances across 11 asserted class types
 graph/triples.jsonl              38 asserted edges, each with `by` and `conf`
 semantic/model.yml               4 entities, keys, 4 relationships
 semantic/layer.yml               4 dimensions, 4 metrics, 2 declared refusals
@@ -82,6 +82,17 @@ The graph contains a deliberately wrong edge: rheumatoid arthritis asserted in o
 The graph accepts it — a graph accepts anything its predicates allow. What makes it reviewable
 is the provenance *on the edge*. This is the argument for putting `by` and `conf` inside the
 triple, and the same mechanism an agent needs when it writes an extracted fact.
+
+## How to sequence it
+
+1. One taxonomy per contested noun, with alternate labels — the file, not a wiki page.
+2. The semantic model of the systems you already have, including the joins people do by hand.
+3. Ten metrics with additivity flags and declared refusals.
+4. An ontology only where logic is needed — the relations that are genuinely transitive or inverse.
+5. A graph over the integration you already do manually, with provenance on every edge.
+6. Publish three agent-facing tools: resolve a term, query a declared metric, read edges.
+
+The page has the full table with owners, artifacts and what each step unblocks.
 
 ## The agent argument
 

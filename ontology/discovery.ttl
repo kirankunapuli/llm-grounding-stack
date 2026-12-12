@@ -28,9 +28,10 @@ ex:OncologyTrial a owl:Class ;
     owl:onProperty ex:studiesIndication ;
     owl:someValuesFrom ex:OncologyIndication ] .
 
+# Membership is defined by position in the partOf hierarchy, closed transitively.
 ex:OncologyIndication a owl:Class ;
   owl:equivalentClass [ a owl:Restriction ;
-    owl:onProperty ex:inTherapeuticArea ;
+    owl:onProperty ex:partOf ;
     owl:hasValue ex:ta-oncology ] .
 
 ex:Site a owl:Class .

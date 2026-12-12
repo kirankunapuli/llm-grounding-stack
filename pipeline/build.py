@@ -139,7 +139,8 @@ def reason(onto: dict, nodes: list[dict], triples: list[dict]) -> dict:
         if pair not in edges["ex:targetedBy"]:
             inferred.append({"s": o, "p": "ex:targetedBy", "o": s, "rule": "inverse"})
 
-    # R3 class membership: partOf an Oncology DiseaseArea implies Oncology indication
+    # R3 class membership: an Indication whose transitive partOf closure reaches the
+    # oncology area is an OncologyIndication (the equivalence in ontology/discovery.ttl).
     for s, targets in part_of.items():
         ta_codes = {by_id.get(t, {}).get("taCode") for t in [s, *targets]}
         kinds = by_id.get(s, {}).get("type", [])
@@ -339,6 +340,7 @@ def main() -> None:
         },
         "graph": {
             "nodes": len(nodes),
+            "class_types": len({ty for n in nodes for ty in n["type"]}),
             "asserted": len(triples),
             "inferred": len(facts["inferred"]),
             "closure": facts["closure_size"],

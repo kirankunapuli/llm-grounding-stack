@@ -94,7 +94,7 @@ $("#onto-facts").innerHTML = [
    D.graph.inferred_detail.filter((i) => i.rule === "transitive").length + " <code>partOf</code> edges"],
   ["ex:targets owl:inverseOf ex:targetedBy", "&ldquo;which assets target EGFR&rdquo; is answerable from assertions written the other way round",
    D.graph.inferred_detail.filter((i) => i.rule === "inverse").length + " <code>targetedBy</code> edges"],
-  ["ex:OncologyIndication owl:equivalentClass [ hasValue ex:ta-oncology ]", "membership follows from class membership, not from a list somebody maintains",
+  ["ex:OncologyIndication owl:equivalentClass [ partOf hasValue ex:ta-oncology ]", "membership follows from position in the closure, not from a list somebody maintains",
    D.graph.inferred_detail.filter((i) => i.rule === "class restriction").length + " type assertion"],
   ["ex:prov:confidence a owl:AnnotationProperty", "a statement can carry its own doubt, so review can be targeted instead of total",
    "1 finding, shown below"],
@@ -113,10 +113,11 @@ $("#inf-body").innerHTML = D.graph.inferred_detail.map((i) => `<tr>
 
 /* --------------------------------------------------------------- graph */
 const gNodes = D.graph.entities;
-$("#g-nodes").textContent = gNodes.length;
-$("#g-asserted").textContent = D.graph.asserted;
-$("#g-preds").textContent = new Set(D.graph.assertions.map((a) => a.p)).size;
-$("#g-flags").textContent = D.checks.length;
+setText("#g-nodes", gNodes.length);
+setText("#g-types", D.graph.class_types);
+setText("#g-asserted", D.graph.asserted);
+setText("#g-preds", new Set(D.graph.assertions.map((a) => a.p)).size);
+setText("#g-flags", D.checks.length);
 
 const labelOf = (id) => (gNodes.find((n) => n.id === id) || {}).label || short(id);
 $("#graph-body").innerHTML = D.graph.assertions
